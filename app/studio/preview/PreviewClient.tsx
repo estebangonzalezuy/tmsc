@@ -18,7 +18,7 @@ import ClipsPage from "@/components/pages/ClipsPage";
 import LinksPage from "@/components/pages/LinksPage";
 import type { WallData } from "@/lib/stills-shared";
 import type { ClipWall } from "@/lib/clips-shared";
-import type { RoomCounts } from "@/lib/rooms";
+import type { RoomCounts, RoomPreviews } from "@/lib/rooms";
 
 const pages: Record<string, React.ComponentType> = {
   home: HomePage,
@@ -63,10 +63,12 @@ export default function PreviewClient({
   stillsWall,
   clipsWall,
   homeCounts,
+  homePreviews,
 }: {
   stillsWall?: WallData;
   clipsWall?: ClipWall;
   homeCounts?: RoomCounts;
+  homePreviews?: RoomPreviews;
 }) {
   const [content, setContent] = useState<SiteContent>(defaultContent);
   const [page, setPage] = useState("home");
@@ -144,7 +146,7 @@ export default function PreviewClient({
           ) : page === "clips" ? (
             <ClipsPage wall={clipsWall} />
           ) : page === "home" ? (
-            <HomePage counts={homeCounts} />
+            <HomePage counts={homeCounts} previews={homePreviews} />
           ) : (
             <Page />
           )}

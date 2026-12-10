@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
-import type { IllusKind } from "@/lib/illus/drawers";
 import { hash01 } from "@/lib/illus/drawers";
 import Illustration from "@/components/Illustration";
+import type { RoomPreview } from "@/lib/rooms";
 
 /* The two hover helpers live in lib/accent.ts rather than here, because this
    module is "use client" and a server component cannot call a function out of
@@ -287,79 +287,112 @@ export function PageHeader({
   );
 }
 
-/* A room: one of the things the club holds, as a poster you can walk into.
+/* The rooms, as an index — the shape of a portfolio's work list rather than
+ * a wall of posters. Each room is a row: its number, its name in the heading
+ * face, the one line under it and its count. Beside the list a preview
+ * follows the pointer (or the keyboard): a real frame, a real cover, or the
+ * first few things the room holds. On a phone there is no pointer to follow,
+ * so each row carries its own preview under it.
  *
- * The survey's posters, nearly literally: a flat field, the name in poster
- * type across the top, the room's own drawing in the middle (boiling), and
- * the stamp along the bottom — "the Motion Social Club" in outline, an
- * asterisk. The colour is fixed per room (lib/rooms.ts), because a room is
- * a place. */
-export type RoomColour =
-  | "sun"
-  | "sky"
-  | "red"
-  | "indigo"
-  | "lilac"
-  | "salmon"
-  | "maroon";
-
-const DARK_ROOMS: RoomColour[] = ["indigo", "maroon"];
-
-export function Room({
-  href,
-  number,
-  name,
-  line,
-  count,
-  colour,
-  kind,
-}: {
+ * No colour and no drawing: the preview is the picture. */
+export type RoomRow = {
+  id: string;
   href: string;
   number: string;
   name: string;
   line: string;
   count?: string;
-  colour: RoomColour;
-  kind: IllusKind;
-}) {
-  const dark = DARK_ROOMS.includes(colour);
+  preview?: RoomPreview;
+};
+
+export function RoomIndex({ rooms }: { rooms: RoomRow[] }) {
+  const [active, setActive] = useState(0);
+  const current = rooms[Math.min(active, rooms.length - 1)];
   return (
-    <Link
-      href={href}
-      data-motif={kind}
-      className={`handles group relative flex min-h-[26rem] flex-col p-5 md:min-h-[32rem] md:p-6 field-${colour} ${dark ? "on-dark" : ""}`}
-    >
-      <div className="flex items-start justify-between gap-4">
-        <h3 className="poster ink-m text-[clamp(2.8rem,5.4vw,4.6rem)]">{name}</h3>
-        <span className="label pt-1">{number}</span>
+    <div className="grid gap-x-10 lg:grid-cols-12">
+      <ul className="row-divide border-y border-line lg:col-span-7">
+        {rooms.map((room, i) => (
+          <li key={room.id}>
+            <Link
+              href={room.href}
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              className="group grid grid-cols-[2.25rem_1fr] gap-x-3 py-6 md:grid-cols-[3rem_1fr_auto] md:py-7"
+            >
+              <span className="label self-start pt-3">
+                {room.number}
+              </span>
+              <span>
+                <span className="flex items-center gap-3 font-serif text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[0.98] tracking-[-0.035em] transition-colors duration-300 group-hover:text-ultra">
+                  {room.name}
+                  <span
+                    aria-hidden
+                    className={`circle hidden size-2.5 shrink-0 bg-current transition-opacity duration-150 lg:block ${
+                      i === active ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                </span>
+                <span className="mt-2 block max-w-[30rem] text-lg leading-snug text-muted">
+                  {room.line}
+                </span>
+                {room.count && (
+                  <span className="label mt-3 block md:hidden">{room.count}</span>
+                )}
+              </span>
+              {room.count && (
+                <span className="label hidden pt-3.5 text-right md:block">
+                  {room.count}
+                </span>
+              )}
+              <span className="col-start-2 mt-5 block max-w-md lg:hidden">
+                <RoomPreviewCard preview={room.preview} name={room.name} />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div className="hidden lg:col-span-5 lg:block">
+        <figure className="sticky top-24">
+          <RoomPreviewCard preview={current?.preview} name={current?.name ?? ""} />
+          <figcaption className="mt-3 flex items-baseline justify-between gap-4">
+            <span className="text-lg">{current?.name}</span>
+            {current?.count && <span className="label">{current.count}</span>}
+          </figcaption>
+        </figure>
       </div>
-      <div className="relative my-4 min-h-[9rem] flex-1">
-        <RoomDrawing kind={kind} seed={name} />
-      </div>
-      <p className="max-w-[24rem] text-lg leading-snug">{line}</p>
-      <div className="mt-5 flex items-end justify-between gap-4 border-t border-line pt-3">
-        <span className="poster outline-type text-[1.6rem] leading-[0.85]">
-          the Motion
-          <br />
-          Social Club
-        </span>
-        {count && <span className="label text-right">{count}</span>}
-        <Asterisk className="size-9 shrink-0 transition-transform duration-500 group-hover:rotate-[60deg]" />
-      </div>
-    </Link>
+    </div>
   );
 }
 
-function RoomDrawing({ kind, seed }: { kind: IllusKind; seed: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [ink, setInk] = useState("");
-  useEffect(() => {
-    if (ref.current) setInk(getComputedStyle(ref.current).color);
-  }, []);
+function RoomPreviewCard({ preview, name }: { preview?: RoomPreview; name: string }) {
+  if (preview?.image) {
+    return (
+      // A frame off the walls or a letter's remote cover (a gif, sometimes):
+      // a plain img plays it and needs no remote pattern.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={preview.image}
+        alt={name}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[4/3] w-full bg-inset object-cover"
+      />
+    );
+  }
   return (
-    <div ref={ref} aria-hidden className="boil absolute inset-0">
-      {ink && <Illustration kind={kind} ink={ink} seed={seed} className="h-full w-full" />}
-    </div>
+    <span className="flex aspect-[4/3] w-full flex-col justify-end bg-inset p-5 md:p-7">
+      <span className="label">Inside</span>
+      <span className="row-divide mt-3 block">
+        {(preview?.items ?? []).slice(0, 6).map((item) => (
+          <span
+            key={item}
+            className="block py-1.5 font-serif text-[clamp(1.1rem,1.6vw,1.45rem)] font-bold leading-tight tracking-[-0.02em]"
+          >
+            {item}
+          </span>
+        ))}
+      </span>
+    </span>
   );
 }
 

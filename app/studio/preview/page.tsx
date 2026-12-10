@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PreviewClient from "./PreviewClient";
 import { wall } from "@/lib/stills";
 import { clipWall } from "@/lib/clips";
-import { roomCounts } from "@/lib/home";
+import { roomCounts, roomPreviews } from "@/lib/home";
 
 export const metadata: Metadata = {
   title: "Preview — the Studio",
@@ -18,6 +18,7 @@ export default function PreviewPage() {
       stillsWall={wall}
       clipsWall={clipWall}
       homeCounts={roomCounts()}
+      homePreviews={roomPreviews()}
     />
   );
 }

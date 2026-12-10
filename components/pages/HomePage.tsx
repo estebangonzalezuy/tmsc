@@ -8,23 +8,25 @@ import {
   LoopRule,
   Orbit,
   RegMarks,
-  Room,
+  RoomIndex,
   SectionHeading,
 } from "@/components/Motifs";
 import OfferBlock from "@/components/learn/OfferBlock";
 import PostList from "@/components/PostList";
-import { ROOM_SPECS, type RoomCounts } from "@/lib/rooms";
+import { ROOM_SPECS, type RoomCounts, type RoomPreviews } from "@/lib/rooms";
 
 const FALLBACK_HEADLINE =
   "Tools change every week. *Criteria, craft and practice* don't.";
 
 export default function HomePage({
   counts = {},
+  previews = {},
 }: {
   counts?: RoomCounts;
+  previews?: RoomPreviews;
 }) {
   const content = useContent();
-  const { site, archive, quotes, stats } = content;
+  const { site, archive, quotes, stats, practiceExercises } = content;
   const hidden = hiddenSet(content);
   const latestPosts = archive.flatMap((y) => y.posts).slice(0, 5);
 
@@ -124,12 +126,12 @@ export default function HomePage({
         </section>
       )}
 
-      {/* The rooms. This is the index: the ways into the club, as posters
-          pinned to a blueprint, trim marks at their corners. */}
+      {/* The rooms. This is the index: the ways into the club, as a list
+          with a preview beside it, the way a portfolio lists its work. */}
       {visibleRooms.length > 0 && (
         <section
           {...studioSection("rooms", "Rooms")}
-          className="field-paper blueprint px-5 py-16 md:px-6 md:py-24"
+          className="px-5 py-16 md:px-6 md:py-24"
         >
           {/* The count is read off the rooms rather than written down, so
               hiding one in the Studio doesn't leave the label lying. */}
@@ -141,21 +143,21 @@ export default function HomePage({
               </>
             }
           />
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 md:gap-14">
-            {visibleRooms.map(({ spec, copy }, i) => (
-              <div key={spec.id} className="relative">
-                <RegMarks />
-                <Room
-                  href={spec.href}
-                  number={String(i + 1).padStart(2, "0")}
-                  name={copy.name}
-                  line={copy.line}
-                  count={counts[spec.id]}
-                  colour={spec.colour}
-                  kind={spec.kind}
-                />
-              </div>
-            ))}
+          <div className="mt-10">
+            <RoomIndex
+              rooms={visibleRooms.map(({ spec, copy }, i) => ({
+                id: spec.id,
+                href: spec.href,
+                number: String(i + 1).padStart(2, "0"),
+                name: copy.name,
+                line: copy.line,
+                count: counts[spec.id],
+                preview:
+                  spec.id === "practice"
+                    ? { items: practiceExercises.map((e) => e.title) }
+                    : previews[spec.id],
+              }))}
+            />
           </div>
         </section>
       )}

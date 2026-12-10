@@ -71,9 +71,9 @@ browser). Therefore:
 - `lib/illus/drawers.ts` + `components/Illustration.tsx` — the club's drawn
   illustrations: seven pure periodic drawers and the one canvas (and one
   animation frame) that runs them. See Design rules.
-- `lib/rooms.ts` — the rooms on the index: where each one goes, its colour and
-  its drawing. The names and lines are copy (`rooms` in `content/site.json`);
-  the counts are read off the walls and manifests in `app/(site)/page.tsx`.
+- `lib/rooms.ts` — the rooms on the index: where each one goes and what hides
+  it. The names and lines are copy (`rooms` in `content/site.json`); the
+  counts and previews are read off the walls and manifests in `lib/home.ts`.
 - `lib/data.ts` — typed re-exports of the JSON for server components.
 
 ## Design rules
@@ -125,10 +125,12 @@ and is left alone on purpose.
   hover). Indigo is a field colour, not a button.
 - **Motion is stepped.** `--step-150/300/500` are sampled curves, set as the
   default transition timing; the marquee moves in held frames.
-- **The rooms are posters** (`Room`): a field, the name in poster type, the
-  room's own drawer boiling in the middle, the outlined "the Motion Social
-  Club" stamp and an asterisk along the bottom, trim marks around. Colours are
-  fixed per room in `lib/rooms.ts`.
+- **The rooms are an index** (`RoomIndex`), shaped like a portfolio's work
+  list: rows of number, Lora title, line and count, and a sticky preview
+  beside them that follows the hovered row (under each row on a phone). No
+  colour and no drawing: the preview is a real image out of the room or the
+  first few things in it, read in `roomPreviews()` (`lib/home.ts`) beside
+  `roomCounts()`; Practice's comes from its exercises, which are copy.
 - **The drawings are code, and they move.** `lib/illus/drawers.ts` holds the
   drawers (`letters`, `frames`, `sheet`, `grid`, `path`, `lines`, `orbit`,
   `hero`, `spiral`, `loop`), each a pure, periodic function of `t` drawn with
