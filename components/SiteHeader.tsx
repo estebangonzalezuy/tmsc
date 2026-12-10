@@ -37,13 +37,13 @@ export default function SiteHeader() {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
 
   return (
-    /* The survey's bar: a strip of ink across the top, the wordmark and the
-       links in paper, the one button in sun. It sticks — the index is long
-       and the way back has to stay reachable. The page you're on carries the
-       side index's dash, not an underline. */
+    /* The bar is the page itself: the same ground as the hero, ink type, a
+       hairline under it so it still reads while the page scrolls beneath, and
+       the one button in sun. It sticks — the index is long and the way back
+       has to stay reachable. The page you're on carries a dot. */
     <header
       {...studioSection("nav", "Navigation")}
-      className="field-ink sticky top-0 z-20"
+      className="sticky top-0 z-20 border-b border-line bg-background text-foreground"
     >
       {/* Desktop nav */}
       <nav className="hidden h-14 items-center justify-between gap-6 pl-5 text-[15px] md:flex md:pl-6">
@@ -58,11 +58,11 @@ export default function SiteHeader() {
               key={l.href}
               href={l.href}
               aria-current={isOn(l.href) ? "page" : undefined}
-              className={`flex items-center gap-2 transition-colors duration-300 hover:text-sun ${
-                isOn(l.href) ? "text-sun" : ""
-              }`}
+              className="flex items-center gap-1.5 transition-colors duration-300 hover:text-ultra"
             >
-              {isOn(l.href) && <span aria-hidden className="block h-px w-5 bg-current" />}
+              {isOn(l.href) && (
+                <span aria-hidden className="circle block size-1.5 bg-current" />
+              )}
               {l.label}
             </Link>
           ))}
@@ -71,7 +71,7 @@ export default function SiteHeader() {
           href={site.subscribe}
           target="_blank"
           rel="noreferrer"
-          className="flex h-14 shrink-0 items-center bg-sun px-6 font-semibold text-ink transition-colors duration-300 hover:bg-paper"
+          className="flex h-14 shrink-0 items-center bg-sun px-6 font-semibold text-ink transition-colors duration-300 hover:bg-ink hover:text-paper"
         >
           Join the club
         </a>
