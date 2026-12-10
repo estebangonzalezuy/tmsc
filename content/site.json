@@ -738,6 +738,27 @@
       "year": "2026",
       "posts": [
         {
+          "date": "Dec 10",
+          "title": "Your job changed again this week",
+          "type": "What the tech",
+          "href": "https://humanandmotion.substack.com/p/your-job-changed-again-this-week-908",
+          "image": "https://substackcdn.com/image/fetch/$s_!jvFY!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4257d831-ea2f-4ee7-bb02-d5031071d6ff_1200x420.gif"
+        },
+        {
+          "date": "Dec 08",
+          "title": "Where motion is going w/ Peter Henderson",
+          "type": "Interview",
+          "href": "https://humanandmotion.substack.com/p/motion-systems-are-where-its-at-wpeter",
+          "image": "https://substackcdn.com/image/fetch/$s_!gQT2!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F032eedde-f36d-4d00-bf1b-73a6893033d0_1280x720.gif"
+        },
+        {
+          "date": "Nov 17",
+          "title": "Be ready when the opportunity arrives w/ Victor Verdugo",
+          "type": "Interview",
+          "href": "https://humanandmotion.substack.com/p/be-ready-when-the-opportunity-arrives",
+          "image": "https://substackcdn.com/image/fetch/$s_!bEQF!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc4fea09a-5714-4237-a40f-71c7516c5bb7_600x364.gif"
+        },
+        {
           "date": "Nov 03",
           "title": "From one Google search to motion w/ Thais Macedo",
           "type": "Interview",
