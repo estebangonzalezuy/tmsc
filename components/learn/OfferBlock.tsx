@@ -63,7 +63,7 @@ export default function OfferBlock({ compact = false }: { compact?: boolean }) {
               </>
             )}
           </h2>
-          <p className="mt-5 max-w-md text-[15px] text-muted leading-relaxed">
+          <p className="mt-5 max-w-md text-lg text-muted leading-snug">
             {learn.offerNote ||
               (priced
                 ? "One payment, and the library is yours — everything in it today, and everything added to it after."
@@ -73,7 +73,7 @@ export default function OfferBlock({ compact = false }: { compact?: boolean }) {
 
         <div>
           {includes.length > 0 && (
-            <ul className="row-divide border-t border-line text-[15px]">
+            <ul className="row-divide border-t border-line text-lg">
               {includes.map((line) => (
                 <li key={line} className="flex gap-4 py-3.5 leading-snug">
                   <span aria-hidden className="text-muted">

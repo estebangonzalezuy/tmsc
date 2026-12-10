@@ -23,7 +23,7 @@ export default function AboutPage() {
         {...studioSection("site", "Site & links")}
         className="px-5 md:px-6 pb-20 md:pb-28"
       >
-        <div className="grid gap-10 md:grid-cols-2 text-[15px] leading-relaxed">
+        <div className="grid gap-10 md:grid-cols-2 text-xl leading-snug">
           <p>
             {site.positioning} Founded by Esteban González, in Montevideo. It
             started as an excuse to share what he was finding useful: letters,

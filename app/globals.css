@@ -125,6 +125,20 @@
   /* The grid every blueprint is ruled on. */
   --module: 24px;
 
+  /* Archivo Narrow is condensed, so it reads small at the sizes a wide face
+     would use: the text scale is lifted a step inside the brand, and every
+     paragraph set with a Tailwind size follows. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 1.1875rem;
+  --text-base--line-height: 1.45;
+  --text-lg: 1.3125rem;
+  --text-lg--line-height: 1.4;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.35;
+
   /* Stepped easing: a curve sampled into a few held frames, the way a
      drawn animation is shot on twos. The number is the duration it is
      tuned for. */
@@ -140,9 +154,9 @@
   color: var(--foreground);
   font-family: var(--font-archivo-narrow), "Arial Narrow", sans-serif;
   font-weight: 500;
-  font-size: 17px;
-  line-height: 1.4;
-  letter-spacing: -0.012em;
+  font-size: 19px;
+  line-height: 1.45;
+  letter-spacing: -0.008em;
   text-align: left;
 }
 @media (min-width: 1024px) {
