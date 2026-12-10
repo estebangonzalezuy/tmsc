@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
 
+// Motion, Now (the survey report) is built in the playground app and served here as a
+// zone: /motionnow plus the playground's own assets (/playground-static/*) and the fonts it
+// shares (/shared/fonts/mb/*) are passed through to it, so the address stays on this domain.
+const PLAYGROUND = process.env.PLAYGROUND_ORIGIN ?? "https://playground.estebangonzalez.co";
+
 const nextConfig: NextConfig = {
   // /resources came down when the Directory grew to cover it. The URL was in
   // the nav for months and is in old newsletter issues, so it forwards rather
@@ -11,7 +16,12 @@ const nextConfig: NextConfig = {
   // scripts/references/build.mjs). public/ does no directory-index
   // resolution, so the bare path is mapped to its index by hand.
   async rewrites() {
-    return [{ source: "/references", destination: "/references/index.html" }];
+    return [
+      { source: "/references", destination: "/references/index.html" },
+      { source: "/motionnow", destination: `${PLAYGROUND}/motionnow` },
+      { source: "/playground-static/:path+", destination: `${PLAYGROUND}/playground-static/:path+` },
+      { source: "/shared/fonts/mb/:path+", destination: `${PLAYGROUND}/shared/fonts/mb/:path+` },
+    ];
   },
 };
 
