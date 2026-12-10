@@ -62,6 +62,7 @@
   --color-maroon: var(--maroon);
   --color-salmon: var(--salmon);
   --color-paper: var(--paper);
+  --color-mist: var(--mist);
   --color-ink: var(--ink);
 }
 
@@ -94,6 +95,7 @@
   --maroon: #7b1f24;
   --salmon: #f58f73;
   --paper: #f3eddb;
+  --mist: #ebebe8;
   --ink: #0c0c0c;
   --white: #fbfbf9;
 
@@ -298,11 +300,12 @@
   color: var(--white);
 }
 .brand .btn-primary {
-  background: var(--indigo);
-  color: var(--white);
+  background: var(--sun);
+  color: var(--ink);
 }
 .brand .btn-primary:hover {
   background: var(--ink);
+  color: var(--white);
 }
 .brand .btn-ghost {
   background: transparent;
@@ -380,6 +383,7 @@
 .field-salmon,
 .field-maroon,
 .field-paper,
+.field-mist,
 .field-ink {
   --foreground: var(--ink);
   --muted: rgba(12, 12, 12, 0.78);
@@ -405,6 +409,9 @@
 }
 .field-paper {
   --field: var(--paper);
+}
+.field-mist {
+  --field: var(--mist);
 }
 .field-indigo,
 .field-maroon,

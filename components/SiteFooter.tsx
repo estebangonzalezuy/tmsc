@@ -46,11 +46,11 @@ export default function SiteFooter() {
     }))
     .filter((c) => c.links.length > 0);
   return (
-    /* The back cover: a sun field ruled as a blueprint, the wordmark across
+    /* The back cover: a light grey field ruled as a blueprint, the wordmark across
        it in poster type, the columns under it, trim marks in the corners. */
     <footer
       {...studioSection("site", "Site & links")}
-      className="field-sun blueprint relative overflow-hidden px-5 pt-14 md:px-6 md:pt-20"
+      className="field-mist blueprint relative overflow-hidden px-5 pt-14 md:px-6 md:pt-20"
     >
       <p className="poster ink-l text-[clamp(3.6rem,13.5vw,13rem)] leading-[0.8]">
         the Motion
@@ -67,7 +67,7 @@ export default function SiteFooter() {
             href={site.subscribe}
             target="_blank"
             rel="noreferrer"
-            className="btn btn-lg mt-6"
+            className="btn btn-lg btn-primary mt-6"
           >
             Join the newsletter
           </a>

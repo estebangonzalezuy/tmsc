@@ -90,11 +90,11 @@ and is left alone on purpose.
 - **The palette is the survey's, in pairs.** `--sun #ffd94b`, `--sky
   #bfe6f2`, `--red #ef5b32` carry ink type; `--indigo #4b4bf0` and
   `--maroon #7b1f24` carry paper type; `--lilac`, `--salmon` and `--paper
-  #f3eddb` are the small blocks. Ink `#0c0c0c`, page `#fbfbf9`. A full-bleed
+  #f3eddb` are the small blocks; `--mist #ebebe8` is the footer's light grey. Ink `#0c0c0c`, page `#fbfbf9`. A full-bleed
   field is `.field-<colour>`, which also redefines `--foreground`, `--muted`
   and `--line` for whatever sits on it (same trick as `.block-colour`/
   `.block-pale`, which still work and are re-pointed). Tailwind names:
-  `sun sky tomato ultra lilac maroon salmon paper ink`. Never a hex outside
+  `sun sky tomato ultra lilac maroon salmon paper mist ink`. Never a hex outside
   that list on a public page.
 - **Two faces.** Lora, bold, for every heading (the orbit cards' voice);
   Archivo Narrow for the body, every control, and *poster type* — `.poster`,
@@ -121,6 +121,8 @@ and is left alone on purpose.
   has no outline: `.card`, `.inset` and `.pill` are told apart by a flat fill
   (paper on the page, a tint of the field's ink on a colour). Hairlines are
   for rules between rows, not edges round a box.
+- **The one button is sun** (`.btn-primary`: yellow, ink type, ink on
+  hover). Indigo is a field colour, not a button.
 - **Motion is stepped.** `--step-150/300/500` are sampled curves, set as the
   default transition timing; the marquee moves in held frames.
 - **The rooms are posters** (`Room`): a field, the name in poster type, the

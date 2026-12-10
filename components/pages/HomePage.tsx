@@ -5,7 +5,6 @@ import { hiddenSet, studioSection, useContent } from "@/components/content";
 import Cta from "@/components/Cta";
 import {
   Emphasize,
-  LetterMarquee,
   LoopRule,
   Orbit,
   RegMarks,
@@ -188,7 +187,6 @@ export default function HomePage({
 
       <LoopRule className="pt-14" />
       <Cta />
-      <LetterMarquee text={site.name} />
     </>
   );
 }
