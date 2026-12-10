@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import type { IllusKind } from "@/lib/illus/drawers";
 import { hash01 } from "@/lib/illus/drawers";
+import Illustration from "@/components/Illustration";
 
 /* The two hover helpers live in lib/accent.ts rather than here, because this
    module is "use client" and a server component cannot call a function out of
@@ -13,10 +14,8 @@ import { hash01 } from "@/lib/illus/drawers";
    one place to look for the design system. */
 export { accentHover, accentHoverText } from "@/lib/accent";
 
-/* Circled letter — the recurring mark from the club's poster graphics. A
-   drawn circle again rather than a little floating disc: the site stopped
-   lifting things off the page, so the mark is a hairline and its ground is
-   whatever it sits on. */
+/* Circled letter — the orbit cards' mark: a hairline circle with one italic
+   Lora letter in it, on whatever ground it sits on. */
 export function CircleLetter({
   children,
   size = "size-9",
@@ -28,10 +27,111 @@ export function CircleLetter({
 }) {
   return (
     <span
-      className={`inline-flex items-center justify-center bg-accent font-semibold leading-none text-white ${size} ${className}`}
+      className={`circle inline-flex shrink-0 items-center justify-center border border-current font-serif italic font-normal leading-none ${size} ${className}`}
     >
       {children}
     </span>
+  );
+}
+
+/* The orbit: the spiral of circled letters, running. The club's signature
+   since December 2026 — behind the homepage's headline, beside every
+   interior page's title, in a room. The line boils (`.boil`, see Ink.tsx). */
+export function Orbit({
+  className = "",
+  ink = "currentColor",
+  seed,
+  kind = "spiral",
+}: {
+  className?: string;
+  ink?: string;
+  seed?: string;
+  kind?: "spiral" | "loop";
+}) {
+  return (
+    <OrbitCanvas kind={kind} ink={ink} seed={seed} className={`boil ${className}`} />
+  );
+}
+
+/* The newsletter's section break: a line tied once, letters going round. */
+export function LoopRule({ className = "" }: { className?: string }) {
+  return (
+    <div aria-hidden className={`px-5 md:px-6 ${className}`}>
+      <Orbit kind="loop" className="h-16 w-full md:h-20" />
+    </div>
+  );
+}
+
+/* A canvas can't read `currentColor`, so the orbit resolves it off its own
+   element once mounted. */
+function OrbitCanvas({
+  kind,
+  ink,
+  seed,
+  className,
+}: {
+  kind: "spiral" | "loop";
+  ink: string;
+  seed?: string;
+  className: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [colour, setColour] = useState(ink === "currentColor" ? "" : ink);
+  useEffect(() => {
+    if (ink !== "currentColor" || !ref.current) return;
+    setColour(getComputedStyle(ref.current).color);
+  }, [ink]);
+  return (
+    <span ref={ref} aria-hidden className={`block ${className}`}>
+      {colour && (
+        <Illustration kind={kind} ink={colour} seed={seed} className="h-full w-full" />
+      )}
+    </span>
+  );
+}
+
+/* Registration crosses at the four corners of a poster or a field — the
+   survey's trim marks. The parent must be `relative`. */
+export function RegMarks({ inset = "-14px" }: { inset?: string }) {
+  const cross = (pos: CSSProperties, key: string) => (
+    <svg
+      key={key}
+      aria-hidden
+      width="13"
+      height="13"
+      viewBox="0 0 13 13"
+      className="pointer-events-none absolute"
+      style={{ ...pos, transform: "translate(-50%, -50%)" }}
+    >
+      <path d="M6.5 0v13M0 6.5h13" stroke="currentColor" strokeWidth="1" />
+    </svg>
+  );
+  return (
+    <>
+      {cross({ left: inset, top: inset }, "tl")}
+      {cross({ left: `calc(100% - ${inset})`, top: inset }, "tr")}
+      {cross({ left: inset, top: `calc(100% - ${inset})` }, "bl")}
+      {cross({ left: `calc(100% - ${inset})`, top: `calc(100% - ${inset})` }, "br")}
+    </>
+  );
+}
+
+/* The poster's signature in its bottom corner: an asterisk, drawn. */
+export function Asterisk({ className = "" }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 40 40" className={className}>
+      {[0, 60, 120].map((a) => (
+        <rect
+          key={a}
+          x="16.5"
+          y="1"
+          width="7"
+          height="38"
+          fill="currentColor"
+          transform={`rotate(${a} 20 20)`}
+        />
+      ))}
+    </svg>
   );
 }
 
@@ -63,8 +163,8 @@ export function Label({
    an ultrawide display grows once on hydration. */
 const SSR_COPIES = 4;
 
-/* A typographic ticker: the name, large, on blue. No circled letters —
-   the band is type and a flat field, the same way a room is. */
+/* The ticker: the name in poster type on ink, an asterisk between runs,
+   moving in held frames (`.brand .animate-marquee` steps it). */
 export function LetterMarquee({ text }: { text: string }) {
   const runRef = useRef<HTMLSpanElement>(null);
   const [copies, setCopies] = useState(SSR_COPIES);
@@ -81,24 +181,24 @@ export function LetterMarquee({ text }: { text: string }) {
     return () => window.removeEventListener("resize", fit);
   }, []);
 
+  const words = text.replace(/[·*\s]+$/, "");
   const run = (key: number) => (
     <span
       key={key}
       ref={key === 0 ? runRef : undefined}
-      className="shrink-0 pr-8 text-[clamp(1.35rem,3.2vw,2.4rem)] font-semibold leading-none tracking-[-0.04em]"
+      className="poster flex shrink-0 items-center gap-6 pr-6 text-[clamp(2.4rem,6vw,4.75rem)]"
       aria-hidden={key > 0}
     >
-      {text}
+      {words}
+      <Asterisk className="size-[0.6em] text-sun" />
     </span>
   );
 
-  /* One run as a share of the whole track, so the loop lands on the next
-     copy exactly however many there are. */
   const style = { "--marquee-shift": `-${100 / copies}%` } as CSSProperties;
 
   return (
-    <div className="overflow-hidden border-y border-foreground bg-accent text-white">
-      <div className="flex w-max animate-marquee py-3" style={style}>
+    <div className="field-ink overflow-hidden">
+      <div className="ink-m flex w-max animate-marquee py-4" style={style}>
         {Array.from({ length: copies }, (_, i) => run(i))}
       </div>
     </div>
@@ -136,7 +236,7 @@ export function SectionHeading({
   return (
     <div className={className}>
       <Label>{label}</Label>
-      <h2 className="mt-3 font-serif text-[clamp(2rem,4.2vw,3.4rem)] leading-[0.95] tracking-[-0.034em]">
+      <h2 className="ink mt-3 font-serif text-[clamp(2.2rem,4.6vw,3.8rem)] leading-[0.95]">
         {title}
       </h2>
     </div>
@@ -158,57 +258,52 @@ export function PageHeader({
   /** Filters, search, a row of pills: whatever this page is steered with. */
   children?: ReactNode;
 }) {
+  /* The title sits inside the orbit's reach on a wide screen: the spiral
+     turns at the right, the way it wraps a headline on an orbit card. */
+  const seed = typeof title === "string" ? title : typeof label === "string" ? label : undefined;
   return (
-    <header className="px-5 md:px-6 pt-12 md:pt-16 pb-10">
-      <Label>{label}</Label>
+    <header className={`relative overflow-hidden px-5 md:px-6 pt-12 md:pt-16 pb-10 ${title ? "lg:min-h-[28rem]" : ""}`}>
       {title && (
-        <h1 className="mt-4 font-serif text-[clamp(2.6rem,7vw,5.75rem)] leading-[0.92] tracking-[-0.034em]">
-          {title}
-        </h1>
+        <Orbit
+          seed={seed}
+          className="pointer-events-none absolute -right-16 top-2 hidden h-[26rem] w-[34rem] opacity-90 lg:block"
+        />
       )}
-      {intro && (
-        <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground md:text-lg">
-          {intro}
-        </p>
-      )}
-      {children && <div className="mt-9">{children}</div>}
+      <div className="relative">
+        <Label>{label}</Label>
+        {title && (
+          <h1 className="mt-4 max-w-[13em] font-serif text-[clamp(2.8rem,7.4vw,6.25rem)] leading-[0.92]">
+            {title}
+          </h1>
+        )}
+        {intro && (
+          <p className="mt-6 max-w-xl text-lg leading-snug text-foreground md:text-xl">
+            {intro}
+          </p>
+        )}
+        {children && <div className="mt-9">{children}</div>}
+      </div>
     </header>
   );
 }
 
-/* A room: one of the six things the club actually holds, as a card you can
-   walk into.
+/* A room: one of the things the club holds, as a poster you can walk into.
  *
- * This is where the site's colour lives. A room is filled with one of the
- * club's own accents at rest — not on hover — and carries a drawing made of
- * the same motif its page is about, running. The pairing is fixed per room
- * rather than hashed, because a room is a place: the Directory is always the
- * indigo one with the letters turning in it. */
+ * The survey's posters, nearly literally: a flat field, the name in poster
+ * type across the top, the room's own drawing in the middle (boiling), and
+ * the stamp along the bottom — "the Motion Social Club" in outline, an
+ * asterisk. The colour is fixed per room (lib/rooms.ts), because a room is
+ * a place. */
 export type RoomColour =
+  | "sun"
+  | "sky"
+  | "red"
   | "indigo"
-  | "warm"
-  | "peri"
-  | "green"
-  | "cream"
-  | "paper"
-  | "ink";
+  | "lilac"
+  | "salmon"
+  | "maroon";
 
-/* `block-colour`/`block-pale` are what make a room's insides legible: they
-   redefine --muted and --line for everything drawn on that colour, so a label
-   or a pill inside a room needs no special casing of its own. */
-/* Blue takes white type, red and yellow take black, white is the page
-   itself with a rule around it. The drawing that used to sit in the top of
-   a room is gone: a room is its name. `kind` stays on the spec so the
-   wiring in lib/rooms.ts does not have to move. */
-const ROOM_STYLE: Record<RoomColour, string> = {
-  indigo: "block-colour bg-accent",
-  warm: "block-colour bg-accent-warm",
-  peri: "block-pale bg-accent-soft",
-  green: "block-colour bg-accent",
-  cream: "block-pale bg-accent-cream",
-  paper: "bg-background text-foreground",
-  ink: "bg-background text-foreground",
-};
+const DARK_ROOMS: RoomColour[] = ["indigo", "maroon"];
 
 export function Room({
   href,
@@ -227,20 +322,44 @@ export function Room({
   colour: RoomColour;
   kind: IllusKind;
 }) {
-  const block = ROOM_STYLE[colour];
+  const dark = DARK_ROOMS.includes(colour);
   return (
     <Link
       href={href}
       data-motif={kind}
-      className={`group flex min-h-[16rem] flex-col justify-end p-5 md:min-h-[22rem] md:p-7 ${block}`}
+      className={`handles group relative flex min-h-[26rem] flex-col p-5 md:min-h-[32rem] md:p-6 field-${colour} ${dark ? "on-dark" : ""}`}
     >
-      <span className="label label-on-colour">{number}</span>
-      <h3 className="mt-3 font-serif text-[clamp(2rem,4vw,3.15rem)] leading-[0.9] tracking-[-0.034em] group-hover:underline underline-offset-[5px] decoration-1">
-        {name}
-      </h3>
-      <p className="mt-3 max-w-[24rem] text-sm leading-snug">{line}</p>
-      {count && <p className="mt-5 text-xs">{count}</p>}
+      <div className="flex items-start justify-between gap-4">
+        <h3 className="poster ink-m text-[clamp(2.8rem,5.4vw,4.6rem)]">{name}</h3>
+        <span className="label pt-1">{number}</span>
+      </div>
+      <div className="relative my-4 min-h-[9rem] flex-1">
+        <RoomDrawing kind={kind} seed={name} />
+      </div>
+      <p className="max-w-[24rem] text-lg leading-snug">{line}</p>
+      <div className="mt-5 flex items-end justify-between gap-4 border-t border-line pt-3">
+        <span className="poster outline-type text-[1.6rem] leading-[0.85]">
+          the Motion
+          <br />
+          Social Club
+        </span>
+        {count && <span className="label text-right">{count}</span>}
+        <Asterisk className="size-9 shrink-0 transition-transform duration-500 group-hover:rotate-[60deg]" />
+      </div>
     </Link>
+  );
+}
+
+function RoomDrawing({ kind, seed }: { kind: IllusKind; seed: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [ink, setInk] = useState("");
+  useEffect(() => {
+    if (ref.current) setInk(getComputedStyle(ref.current).color);
+  }, []);
+  return (
+    <div ref={ref} aria-hidden className="boil absolute inset-0">
+      {ink && <Illustration kind={kind} ink={ink} seed={seed} className="h-full w-full" />}
+    </div>
   );
 }
 
@@ -250,11 +369,11 @@ export function Room({
    archive illustrates itself and a new letter arrives with a picture. */
 /* A letter's swatch: a flat field, picked from the title, sitting beside
    the words. The drawing is gone; the colour is the picture. */
-const COVERS = ["bg-accent", "bg-accent-warm", "bg-accent-soft"] as const;
+const COVERS = ["field-sun", "field-sky", "field-red", "field-indigo", "field-lilac"] as const;
 
 export function Cover({ title, className = "" }: { title: string; className?: string }) {
   const block = COVERS[Math.floor(hash01(title) * 42) % COVERS.length];
-  return <span className={`block ${block} ${className}`} />;
+  return <span className={`block ${block} blueprint ${className}`} />;
 }
 
 /* Roman and italic inside one line is how the club's display type reads, and

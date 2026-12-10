@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { hiddenSet, studioSection, useContent } from "@/components/content";
-import { Label } from "@/components/Motifs";
+import { Asterisk, Label } from "@/components/Motifs";
 
 const allColumns = [
   {
@@ -27,6 +27,7 @@ const allColumns = [
 ];
 
 const typefaces = [
+  { name: "Lora", href: "https://fonts.google.com/specimen/Lora" },
   { name: "Archivo Narrow", href: "https://fonts.google.com/specimen/Archivo+Narrow" },
 ];
 
@@ -45,32 +46,39 @@ export default function SiteFooter() {
     }))
     .filter((c) => c.links.length > 0);
   return (
-    /* Four columns under a hairline, then the legal line. The card is gone
-       with every other floating surface; the rule across the top is what
-       separates the footer from the page now. */
+    /* The back cover: a sun field ruled as a blueprint, the wordmark across
+       it in poster type, the columns under it, trim marks in the corners. */
     <footer
       {...studioSection("site", "Site & links")}
-      className="border-t border-line px-5 md:px-6 pt-14"
+      className="field-sun blueprint relative overflow-hidden px-5 pt-14 md:px-6 md:pt-20"
     >
-      <div className="grid gap-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+      <p className="poster ink-l text-[clamp(3.6rem,13.5vw,13rem)] leading-[0.8]">
+        the Motion
+        <br />
+        Social Club
+        <Asterisk className="ml-[0.06em] inline-block size-[0.42em] align-top" />
+      </p>
+      <div className="mt-14 grid gap-10 border-t border-ink pt-8 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div>
-          <p className="font-semibold text-[clamp(1.8rem,3vw,2.6rem)] leading-[0.92] tracking-[-0.034em]">
-            {site.name}
-          </p>
-          <p className="mt-4 max-w-xs text-base leading-relaxed">
+          <p className="font-serif text-2xl font-bold leading-[1.05] tracking-[-0.03em]">
             {site.description}
           </p>
+          <a
+            href={site.subscribe}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-lg mt-6"
+          >
+            Join the newsletter
+          </a>
         </div>
         {columns.map((c) => (
-          <div key={c.title} className="text-sm">
+          <div key={c.title}>
             <Label>{c.title}</Label>
-            <ul className="mt-3.5 space-y-2">
+            <ul className="mt-3.5 space-y-1.5 text-lg">
               {c.links.map((l) => (
                 <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="underline-offset-4 hover:underline"
-                  >
+                  <Link href={l.href} className="transition-colors duration-300 hover:text-ultra">
                     {l.label}
                   </Link>
                 </li>
@@ -78,51 +86,33 @@ export default function SiteFooter() {
             </ul>
           </div>
         ))}
-        <div className="text-sm">
+        <div>
           <Label>Elsewhere</Label>
-          <ul className="mt-3.5 space-y-2">
+          <ul className="mt-3.5 space-y-1.5 text-lg">
             <li>
-              <a
-                href={site.substack}
-                target="_blank"
-                rel="noreferrer"
-                className="underline-offset-4 hover:underline"
-              >
+              <a href={site.substack} target="_blank" rel="noreferrer" className="transition-colors duration-300 hover:text-ultra">
                 Substack
               </a>
             </li>
             <li>
-              <a
-                href={site.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="underline-offset-4 hover:underline"
-              >
+              <a href={site.instagram} target="_blank" rel="noreferrer" className="transition-colors duration-300 hover:text-ultra">
                 Instagram
               </a>
             </li>
             <li>
-              <a
-                href={site.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="underline-offset-4 hover:underline"
-              >
+              <a href={site.linkedin} target="_blank" rel="noreferrer" className="transition-colors duration-300 hover:text-ultra">
                 LinkedIn
               </a>
             </li>
             <li>
-              <a
-                href={`mailto:${site.email}`}
-                className="underline-offset-4 hover:underline"
-              >
+              <a href={`mailto:${site.email}`} className="transition-colors duration-300 hover:text-ultra">
                 {site.email}
               </a>
             </li>
           </ul>
         </div>
       </div>
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-7 text-xs text-faint">
+      <div className="mt-12 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-ink py-6 text-sm">
         <span>
           {site.name} © {new Date().getFullYear()}
         </span>

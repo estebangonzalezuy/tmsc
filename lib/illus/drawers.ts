@@ -382,6 +382,157 @@ const hero: Drawer = ({ c, w, h, t, ink, serif }) => {
   ring(base * 0.52, "HUMANSOCIAL", -1 / 120, size);
 };
 
+
+/* ----------------------------------------------------------------- orbits */
+
+/* The orbit cards' motif, and since December 2026 the site's signature: a
+   hairline that winds in on itself, with circled italic letters riding it
+   toward the centre. Two shapes share one machine — a path sampled into a
+   polyline once per frame, letters placed by arc length, so they travel at
+   an even speed however tight the curve gets.
+
+   A circle punches its own hole (destination-out) before it is stroked, so
+   the line never runs through a letter and the drawing still keeps the one
+   ink rule: the ground showing through is the card's, whatever colour that
+   is. */
+const ORBIT_LETTERS = "theMotionSocialClub";
+
+type Pt = { x: number; y: number };
+
+function polyline(points: Pt[]) {
+  const lengths = [0];
+  for (let i = 1; i < points.length; i++) {
+    const dx = points[i].x - points[i - 1].x;
+    const dy = points[i].y - points[i - 1].y;
+    lengths.push(lengths[i - 1] + Math.hypot(dx, dy));
+  }
+  const total = lengths[lengths.length - 1];
+  /** The point a share `u` of the way along the line. */
+  const at = (u: number): Pt => {
+    const target = u * total;
+    let lo = 0;
+    let hi = lengths.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (lengths[mid] < target) lo = mid;
+      else hi = mid;
+    }
+    const span = lengths[hi] - lengths[lo] || 1;
+    const k = (target - lengths[lo]) / span;
+    return {
+      x: points[lo].x + (points[hi].x - points[lo].x) * k,
+      y: points[lo].y + (points[hi].y - points[lo].y) * k,
+    };
+  };
+  return { at, total };
+}
+
+function strokeLine(c: CanvasRenderingContext2D, points: Pt[]) {
+  c.beginPath();
+  points.forEach((p, i) => (i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)));
+  c.stroke();
+}
+
+function ride(
+  c: CanvasRenderingContext2D,
+  line: ReturnType<typeof polyline>,
+  args: { t: number; ink: string; serif: string; size: number; count: number; period: number; fadeEnds: boolean },
+) {
+  const { t, ink, serif, size, count, period, fadeEnds } = args;
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  for (let i = 0; i < count; i++) {
+    const u = (((i / count + t / period) % 1) + 1) % 1;
+    /* A letter is born at the outer end and shrinks away at the centre,
+       so the wrap-around from one end to the other is never seen. */
+    const edge = fadeEnds ? Math.min(1, u / 0.05, (1 - u) / 0.07) : 1;
+    if (edge <= 0.02) continue;
+    const r = (size / 2) * edge;
+    const { x, y } = line.at(u);
+    c.save();
+    c.globalCompositeOperation = "destination-out";
+    c.beginPath();
+    c.arc(x, y, r + 0.5, 0, TAU);
+    c.fill();
+    c.restore();
+    c.strokeStyle = ink;
+    c.lineWidth = 1;
+    c.beginPath();
+    c.arc(x, y, r, 0, TAU);
+    c.stroke();
+    c.fillStyle = ink;
+    c.font = `italic 400 ${r * 1.15}px ${serif}`;
+    c.fillText(ORBIT_LETTERS[i % ORBIT_LETTERS.length], x, y + r * 0.06);
+  }
+}
+
+/* The spiral: an ellipse wound about two turns, tipped, open at the outer
+   end — the drawing behind "What the tech!". */
+const spiral: Drawer = ({ c, w, h, t, ink, serif }) => {
+  const cx = w / 2;
+  const cy = h / 2;
+  const R = Math.min(w / 2.5, h / 2.05);
+  const tilt = -0.42;
+  const from = -0.35 * Math.PI;
+  const turns = 2.15;
+  const points: Pt[] = [];
+  const N = 420;
+  for (let i = 0; i <= N; i++) {
+    const k = i / N;
+    const a = from + k * turns * TAU;
+    /* Wind inward: the radius shrinks along the line, and the shape eases
+       from a wide ellipse outside to a rounder one near the middle. */
+    const r = R * (1 - 0.78 * k);
+    const ex = r * (1.18 - 0.12 * k);
+    const ey = r * (0.92 - 0.04 * k);
+    const x0 = Math.cos(a) * ex;
+    const y0 = Math.sin(a) * ey;
+    points.push({
+      x: cx + x0 * Math.cos(tilt) - y0 * Math.sin(tilt),
+      y: cy + x0 * Math.sin(tilt) + y0 * Math.cos(tilt),
+    });
+  }
+  c.strokeStyle = ink;
+  c.lineWidth = 1;
+  c.globalAlpha = 0.6;
+  strokeLine(c, points);
+  c.globalAlpha = 1;
+  const size = Math.max(18, Math.min(38, Math.min(w, h) * 0.075));
+  ride(c, polyline(points), { t, ink, serif, size, count: 17, period: 90, fadeEnds: true });
+};
+
+/* The loop: the newsletter's section break. A line across, tied once in
+   the middle, a few letters going round. */
+const loop: Drawer = ({ c, w, h, t, ink, serif }) => {
+  const ry = h * 0.36;
+  const rx = Math.min(w * 0.12, ry * 1.9);
+  const base = h * 0.82;
+  const cx = w / 2 - rx * 0.25;
+  const left = w * 0.04;
+  const right = w * 0.96;
+  const drift = rx * 0.5;
+  const points: Pt[] = [{ x: left, y: base }];
+  /* A cursive loop: up the right side, over the top heading back, down the
+     left, and out along the baseline a little further on than it went in,
+     so the line crosses itself the way a pen would. */
+  const N = 240;
+  for (let i = 0; i <= N; i++) {
+    const phi = (i / N) * TAU;
+    points.push({
+      x: cx + Math.sin(phi) * rx + (drift * i) / N,
+      y: base - ry + Math.cos(phi) * ry,
+    });
+  }
+  points.push({ x: right, y: base });
+  c.strokeStyle = ink;
+  c.lineWidth = 1;
+  c.globalAlpha = 0.6;
+  strokeLine(c, points);
+  c.globalAlpha = 1;
+  const size = Math.max(16, Math.min(28, h * 0.32));
+  ride(c, polyline(points), { t, ink, serif, size, count: 5, period: 48, fadeEnds: true });
+};
+
 export const DRAWERS = {
   letters,
   frames,
@@ -391,6 +542,8 @@ export const DRAWERS = {
   lines,
   orbit,
   hero,
+  spiral,
+  loop,
 } satisfies Record<string, Drawer>;
 
 export type IllusKind = keyof typeof DRAWERS;

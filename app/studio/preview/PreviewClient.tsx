@@ -134,19 +134,23 @@ export default function PreviewClient({
   return (
     <ContentContext.Provider value={content}>
       <style>{previewCss}</style>
-      <SiteHeader />
-      <main className="flex-1">
-        {page === "stills" ? (
-          <StillsPage wall={stillsWall} />
-        ) : page === "clips" ? (
-          <ClipsPage wall={clipsWall} />
-        ) : page === "home" ? (
-          <HomePage counts={homeCounts} />
-        ) : (
-          <Page />
-        )}
-      </main>
-      <SiteFooter />
+      {/* The same wrapper app/(site)/layout.tsx puts round the real pages,
+          so the preview is set in the site's own system. */}
+      <div className="brand flex min-h-full w-full flex-1 flex-col">
+        <SiteHeader />
+        <main className="flex-1">
+          {page === "stills" ? (
+            <StillsPage wall={stillsWall} />
+          ) : page === "clips" ? (
+            <ClipsPage wall={clipsWall} />
+          ) : page === "home" ? (
+            <HomePage counts={homeCounts} />
+          ) : (
+            <Page />
+          )}
+        </main>
+        <SiteFooter />
+      </div>
     </ContentContext.Provider>
   );
 }

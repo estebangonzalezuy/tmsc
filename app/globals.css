@@ -53,177 +53,485 @@
   --font-serif: var(--font-lora);
   --font-narrow: var(--font-archivo-narrow);
   --font-gothic: var(--font-pirata);
+  /* The public site's pairs (defined under .brand). */
+  --color-sun: var(--sun);
+  --color-sky: var(--sky);
+  --color-tomato: var(--red);
+  --color-ultra: var(--indigo);
+  --color-lilac: var(--lilac);
+  --color-maroon: var(--maroon);
+  --color-salmon: var(--salmon);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
 }
 
 /* ------------------------------------------------------------- the brand
-   October 2026. The public site (.brand, the (site) layout) is a brutalist
-   poster: pure blue, pure red, pure yellow, white, black. Archivo Narrow
-   does every job. Nothing is rounded, nothing floats, nothing glows.
-   These variables are the only place the hexes and the face live — tweak
-   them here. The Posts Studio keeps the :root palette above, on purpose. */
+   December 2026: the "Motion, Now" register. The public site (.brand, the
+   (site) layout) borrows its system from the club's survey report
+   (playground.estebangonzalez.co/motionnow), the orbit cards and the
+   What the tech! letter:
+
+   - Flat poster colour, in pairs: sun, sky and red carry ink type; indigo
+     and maroon carry paper type. Lilac and salmon are the small blocks.
+   - Two faces. Lora, bold, for every heading — the orbit cards' voice —
+     and Archivo Narrow for the poster type (a room's name, a number, the
+     wordmark), the body and every control.
+   - Display type is printed, not rendered: the `ink` filters in
+     components/Ink.tsx eat it into dots and swap between three seeds a
+     few times a second, so a heading "boils" like a hand-printed sheet.
+   - Hairlines, blueprint grids and registration crosses are the furniture.
+     Nothing is rounded, nothing casts a shadow, and motion is stepped
+     (the `--step-*` curves below), never smooth.
+
+   These variables are the only place the hexes and the faces live. The
+   Posts Studio keeps the :root palette above, on purpose. */
 .brand {
-  --blue: #0000ff;
-  --red: #ff0000;
-  --yellow: #ffe600;
-  --black: #000000;
-  --white: #ffffff;
+  --sun: #ffd94b;
+  --sky: #bfe6f2;
+  --red: #ef5b32;
+  --indigo: #4b4bf0;
+  --lilac: #cc84fc;
+  --maroon: #7b1f24;
+  --salmon: #f58f73;
+  --paper: #f3eddb;
+  --ink: #0c0c0c;
+  --white: #fbfbf9;
+
+  /* The old names, re-pointed, so every page that reads them follows. */
+  --blue: var(--indigo);
+  --yellow: var(--sun);
+  --black: var(--ink);
 
   --background: var(--white);
   --surface: var(--white);
-  --inset: var(--white);
-  --foreground: var(--black);
-  --muted: #1a1a1a;
-  --faint: #222222;
-  --line: #000000;
-  --line-2: #000000;
+  --inset: var(--paper);
+  --foreground: var(--ink);
+  --muted: #4a4a46;
+  --faint: #6f6f69;
+  --line: rgba(12, 12, 12, 0.16);
+  --line-2: var(--ink);
 
   --radius: 0px;
   --radius-sm: 0px;
 
-  --accent: var(--blue);
+  --accent: var(--indigo);
   --accent-warm: var(--red);
-  --accent-soft: var(--yellow);
-  --accent-green: var(--blue);
-  --accent-cream: var(--yellow);
+  --accent-soft: var(--sky);
+  --accent-green: var(--indigo);
+  --accent-cream: var(--sun);
 
-  --font-sans: var(--font-archivo-narrow), sans-serif;
-  --font-serif: var(--font-archivo-narrow), sans-serif;
+  /* The grid every blueprint is ruled on. */
+  --module: 24px;
+
+  /* Stepped easing: a curve sampled into a few held frames, the way a
+     drawn animation is shot on twos. The number is the duration it is
+     tuned for. */
+  --step-150: linear(0 0%, 0 50%, 0.9375 50%, 0.9375 100%, 1 100%);
+  --step-300: linear(0 0%, 0 25%, 0.6836 25%, 0.6836 50%, 0.9375 50%, 0.9375 75%, 0.9961 75%, 0.9961 100%, 1 100%);
+  --step-500: linear(0 0%, 0 16.667%, 0.5177 16.667%, 0.5177 33.333%, 0.8025 33.333%, 0.8025 50%, 0.9375 50%, 0.9375 66.667%, 0.9877 66.667%, 0.9877 83.333%, 0.9992 83.333%, 0.9992 100%, 1 100%);
+  --default-transition-timing-function: var(--step-300);
+
+  --font-sans: var(--font-archivo-narrow), "Arial Narrow", sans-serif;
+  --font-serif: var(--font-lora), Georgia, serif;
 
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-archivo-narrow), sans-serif;
+  font-family: var(--font-archivo-narrow), "Arial Narrow", sans-serif;
   font-weight: 500;
-  font-size: 16px;
-  line-height: 1.45;
-  letter-spacing: -0.011em;
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
   text-align: left;
+}
+@media (min-width: 1024px) {
+  .brand {
+    --module: 32px;
+  }
 }
 
 .brand :where(*):not(.toolcraft, .toolcraft *) {
   border-radius: 0 !important;
   box-shadow: none !important;
 }
+/* The one round thing: a circled letter, the orbit's mark. */
+.brand .circle {
+  border-radius: 9999px !important;
+}
 
-/* `font-serif` is inlined to Lora by Tailwind. On the public site the
-   display face is Archivo Narrow, the same face as the body. */
+/* Headings are Lora, bold, tight — the orbit cards' voice. */
 .brand h1,
 .brand h2,
 .brand h3,
 .brand .font-serif {
-  font-family: var(--font-archivo-narrow), sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.034em;
+  font-family: var(--font-lora), Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
 }
 .brand h1 {
-  line-height: 0.92;
+  line-height: 0.95;
 }
 .brand h2 {
-  line-height: 0.95;
+  line-height: 0.98;
+}
+.brand h3 {
+  letter-spacing: -0.025em;
+}
+
+/* Poster type: Archivo Narrow at its heaviest, packed — a room's name, a
+   number, the wordmark. */
+.brand .poster,
+.brand h1.poster,
+.brand h2.poster,
+.brand h3.poster {
+  font-family: var(--font-archivo-narrow), "Arial Narrow", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.82;
+}
+
+/* Emphasis turns italic: Lora's own italic inside a Lora heading, and the
+   switch to Lora italic inside Archivo — the circled letters' face. */
+.brand em {
+  font-style: italic;
+  font-family: var(--font-lora), Georgia, serif;
+  font-weight: inherit;
+  letter-spacing: -0.02em;
+}
+.brand .poster em {
+  font-weight: 600;
 }
 
 .brand .text-center {
-  text-align: left !important;
-}
-
-/* Emphasis is a solid block behind the word, not an italic. Yellow on white,
-   blue, and red; blue on a yellow field so the block still separates. */
-.brand em {
-  font-style: normal;
-  font-weight: 700;
-  background: var(--yellow);
-  color: var(--black);
-  padding: 0 0.08em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-.brand .bg-accent-soft em,
-.brand .bg-accent-cream em,
-.brand .block-peri em,
-.brand .block-cream em {
-  background: var(--blue);
-  color: var(--white);
-}
-
-/* The homepage headline's highlight is long enough to wrap. The display
-   leading is tighter than the em box, so two lines of a solid highlight
-   crash into each other. Give the highlight its own leading, taller than
-   that box, and each wrapped line stays a separate rectangle with the
-   letters inside it. */
-.brand h1.hero-title em {
-  line-height: 1.52;
-  padding: 0 0.08em;
-  background: var(--yellow);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  text-align: center;
 }
 
 .brand :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--indigo);
   outline-offset: 2px;
 }
 .brand .bg-accent :focus-visible,
 .brand .block-colour.bg-accent :focus-visible {
-  outline-color: var(--yellow);
+  outline-color: var(--sun);
 }
 
-/* On a filled blue field, secondary type stays white — a tinted white
-   fails contrast against #0000FF. Red overrides this just below. */
+/* On a filled indigo or maroon field, secondary type stays paper. */
 .brand .block-colour {
-  --muted: #ffffff;
+  --foreground: var(--white);
+  --muted: rgba(251, 251, 249, 0.86);
+  --line: rgba(251, 251, 249, 0.35);
+  --line-2: var(--white);
+  color: var(--white);
 }
 .brand .block-pale {
-  --muted: #000000;
-  color: #000000;
+  --foreground: var(--ink);
+  --muted: rgba(12, 12, 12, 0.78);
+  --line: rgba(12, 12, 12, 0.22);
+  --line-2: var(--ink);
+  color: var(--ink);
 }
 
-/* Red carries black type. Blue stays white, from .block-colour. */
-.brand .block-colour.bg-accent-warm {
-  --foreground: #000000;
-  --muted: #000000;
-  --line: rgba(0, 0, 0, 0.28);
-  --line-2: #000000;
-  color: #000000;
+/* Red and sky carry ink type, whatever block class asked for paper. */
+.brand .block-colour.bg-accent-warm,
+.brand .block-colour.bg-accent-soft,
+.brand .block-colour.bg-accent-cream {
+  --foreground: var(--ink);
+  --muted: rgba(12, 12, 12, 0.78);
+  --line: rgba(12, 12, 12, 0.22);
+  --line-2: var(--ink);
+  color: var(--ink);
 }
 
 .brand .accent-warm-hover {
   --hover-fill: var(--red);
-  --hover-type: #000000;
+  --hover-type: var(--ink);
 }
-.brand .accent-soft-hover,
+.brand .accent-soft-hover {
+  --hover-fill: var(--sky);
+  --hover-type: var(--ink);
+}
 .brand .accent-green-hover {
-  --hover-fill: var(--yellow);
-  --hover-type: #000000;
+  --hover-fill: var(--sun);
+  --hover-type: var(--ink);
 }
 .brand .accent-indigo-hover {
-  --hover-fill: var(--blue);
-  --hover-type: #ffffff;
+  --hover-fill: var(--indigo);
+  --hover-type: var(--white);
+}
+
+.brand .label {
+  font-family: var(--font-archivo-narrow), "Arial Narrow", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.brand .pill {
+  font-family: var(--font-archivo-narrow), "Arial Narrow", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  border-color: currentColor;
+  padding: 0.2rem 0.5rem;
 }
 
 .brand .btn {
   min-height: 44px;
+  font-family: var(--font-archivo-narrow), "Arial Narrow", sans-serif;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.02em;
+  padding: 0.6rem 1.1rem;
+  background: var(--ink);
+  color: var(--white);
+  transition:
+    background-color 0.3s var(--step-300),
+    color 0.3s var(--step-300);
+}
+.brand .btn-lg {
+  font-size: 18px;
+  padding: 0.75rem 1.35rem;
+}
+.brand .btn:hover {
+  background: var(--indigo);
+  color: var(--white);
+}
+.brand .btn-primary {
+  background: var(--indigo);
+  color: var(--white);
+}
+.brand .btn-primary:hover {
+  background: var(--ink);
+}
+.brand .btn-ghost {
+  background: transparent;
+  color: var(--foreground);
+  border-color: currentColor;
+}
+.brand .btn-ghost:hover {
+  background: var(--foreground);
+  color: var(--background);
 }
 .brand .btn-on-colour {
-  background: var(--white);
-  color: var(--black);
+  background: var(--ink);
+  color: var(--white);
 }
+.brand .btn-on-colour:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+.brand .block-colour.bg-accent .btn-on-colour,
+.brand .on-dark .btn-on-colour {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.brand .textlink {
+  font-size: 16px;
+  color: var(--foreground);
+  border-bottom: 1px solid currentColor;
+}
+.brand .textlink:hover {
+  color: var(--indigo);
+}
+
 .brand .pill-notion {
-  background: var(--yellow);
-  border-color: var(--yellow);
-  color: var(--black);
+  background: var(--sky);
+  border-color: var(--sky);
+  color: var(--ink);
 }
 .brand .pill-free {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--sun);
+  border-color: var(--sun);
+  color: var(--ink);
+}
+.brand .pill-fill {
+  background: var(--ink);
+  border-color: var(--ink);
   color: var(--white);
 }
 .brand .inset {
-  border: 1px solid var(--black);
+  border: 1px solid var(--line);
+}
+.brand .card {
+  border-color: var(--ink);
 }
 .brand img,
 .brand video {
   border-radius: 0 !important;
+}
+
+/* ---- the pairs: a full-bleed field and the ink that goes on it */
+.field-sun,
+.field-sky,
+.field-red,
+.field-indigo,
+.field-lilac,
+.field-salmon,
+.field-maroon,
+.field-paper,
+.field-ink {
+  --foreground: var(--ink);
+  --muted: rgba(12, 12, 12, 0.78);
+  --line: rgba(12, 12, 12, 0.22);
+  --line-2: var(--ink);
+  background-color: var(--field);
+  color: var(--foreground);
+}
+.field-sun {
+  --field: var(--sun);
+}
+.field-sky {
+  --field: var(--sky);
+}
+.field-red {
+  --field: var(--red);
+}
+.field-lilac {
+  --field: var(--lilac);
+}
+.field-salmon {
+  --field: var(--salmon);
+}
+.field-paper {
+  --field: var(--paper);
+}
+.field-indigo,
+.field-maroon,
+.field-ink {
+  --foreground: var(--white);
+  --muted: rgba(251, 251, 249, 0.86);
+  --line: rgba(251, 251, 249, 0.35);
+  --line-2: var(--white);
+}
+.field-indigo {
+  --field: var(--indigo);
+}
+.field-maroon {
+  --field: var(--maroon);
+}
+.field-ink {
+  --field: var(--ink);
+}
+
+/* A blueprint: the module ruled in the field's own ink, at a whisper. */
+.blueprint {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--foreground) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 9%, transparent) 1px, transparent 1px);
+  background-size: var(--module) var(--module);
+  background-position: -1px -1px;
+}
+
+/* Type drawn as an outline — the "the Motion Social Club" stamp on a
+   poster. */
+.outline-type {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--foreground);
+}
+
+/* Four selection handles at the corners, the survey's "this one" mark. */
+.handles {
+  position: relative;
+}
+.handles::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  --h: var(--indigo);
+  background:
+    linear-gradient(var(--h), var(--h)) top left / 9px 9px no-repeat,
+    linear-gradient(var(--h), var(--h)) top right / 9px 9px no-repeat,
+    linear-gradient(var(--h), var(--h)) bottom left / 9px 9px no-repeat,
+    linear-gradient(var(--h), var(--h)) bottom right / 9px 9px no-repeat;
+  opacity: 0;
+  transition: opacity 0.15s var(--step-150);
+}
+.handles:hover::after,
+.handles:focus-visible::after,
+.handles.is-on::after {
+  opacity: 1;
+}
+
+/* ---- ink: printed type and boiling lines (filters in components/Ink.tsx) */
+@keyframes ink-cycle {
+  0% {
+    filter: var(--ink0);
+  }
+  33.333% {
+    filter: var(--ink1);
+  }
+  66.667% {
+    filter: var(--ink2);
+  }
+}
+/* The dot has to scale with the type, and type scales with the screen: a
+   phone prints everything with the fine dot, a tablet moves the big type up
+   a size, and only a wide screen gets the coarse one. */
+.brand h1,
+.ink-l,
+.brand h2.ink,
+.ink-m,
+.ink-s {
+  --ink0: url(#ink-s0);
+  --ink1: url(#ink-s1);
+  --ink2: url(#ink-s2);
+  filter: var(--ink0);
+  animation: ink-cycle 0.75s step-end infinite;
+}
+@media (min-width: 768px) {
+  .brand h1,
+  .ink-l {
+    --ink0: url(#ink-m0);
+    --ink1: url(#ink-m1);
+    --ink2: url(#ink-m2);
+  }
+}
+@media (min-width: 1024px) {
+  .brand h1,
+  .ink-l {
+    --ink0: url(#ink-l0);
+    --ink1: url(#ink-l1);
+    --ink2: url(#ink-l2);
+  }
+  .brand h2.ink,
+  .ink-m {
+    --ink0: url(#ink-m0);
+    --ink1: url(#ink-m1);
+    --ink2: url(#ink-m2);
+  }
+}
+/* Below a display size the dots eat the letters: an h1 set small, or a
+   heading that opts out, prints clean. */
+.brand .ink-none,
+.brand h1.ink-none {
+  filter: none;
+  animation: none;
+}
+.boil {
+  --ink0: url(#boil0);
+  --ink1: url(#boil1);
+  --ink2: url(#boil2);
+  filter: var(--ink0);
+  animation: ink-cycle 0.25s step-end infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand h1,
+  .ink-l,
+  .ink-m,
+  .brand h2.ink,
+  .ink-s,
+  .boil {
+    animation: none;
+  }
+}
+
+/* A stepped marquee: the band moves in held frames, like the survey's. */
+.brand .animate-marquee {
+  animation: marquee 40s steps(480, end) infinite;
+}
+.brand .animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 /* Keyboard focus gets the accent too, so it reads as the same system as

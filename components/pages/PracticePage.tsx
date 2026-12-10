@@ -5,6 +5,7 @@ import { hiddenSet, studioSection, useContent } from "@/components/content";
 import {
   Boxed,
   CircleLetter,
+  PageHeader,
   SectionHeading,
   accentHover,
 } from "@/components/Motifs";
@@ -167,19 +168,25 @@ export default function PracticePage() {
     ? exercise.brief.split("\n").filter((line) => line.trim())
     : [];
 
+  const practiceRoom = (
+    content as { rooms?: { id: string; name: string }[] }
+  ).rooms?.find((r) => r.id === "practice");
+
   return (
     <>
-      <section
-        {...studioSection("practiceExercises", "Practice exercises")}
-        className="px-5 md:px-6 py-24 md:py-32"
-      >
-        <p className="text-sm underline underline-offset-4">Practice</p>
-        <p className="mt-6 max-w-md text-base leading-relaxed">
-          Tell us how long you&apos;ve got. You get one thing to do: a goal, a
-          constraint, and something to watch if you get stuck. Not a shelf to
-          browse.
-        </p>
-      </section>
+      <div {...studioSection("practiceExercises", "Practice exercises")}>
+        <PageHeader
+          label="Practice"
+          title={practiceRoom?.name ?? "the Practice File"}
+          intro={
+            <>
+              Tell us how long you&apos;ve got. You get one thing to do: a goal, a
+              constraint, and something to watch if you get stuck. Not a shelf to
+              browse.
+            </>
+          }
+        />
+      </div>
 
       {!hidden.has("practiceExercises") && (
         <section

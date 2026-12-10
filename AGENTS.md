@@ -78,69 +78,58 @@ browser). Therefore:
 
 ## Design rules
 
-The site was redesigned in September 2026, in the register of
-`interfacecraft.dev`: a white editorial page, one serif doing the talking,
-hairlines instead of shadows, and a small number of flat coloured blocks
-carrying all the energy. What follows replaces the old "black and white,
-modules float, colour only ever answers a pointer" system outright — if you
-find a floating white card on a warm ground, a 1px near-black border or an
-underlined section kicker, it is a leftover, not the standard.
+The public site was redesigned in December 2026 in the register of the club's
+survey report, *Motion, Now* (playground.estebangonzalez.co/motionnow), the
+orbit cards and the *What the tech!* letter. It replaces the October
+"brutalist poster" layer (pure blue/red/yellow) and the September
+interfacecraft one before it. Everything lives in the `.brand` block of
+`app/globals.css` (the `(site)` layout, `/links` and the Studio's preview
+all wrap in `.brand`); the `:root` palette above it is the Posts Studio's
+and is left alone on purpose.
 
-- **White, and one step of paper.** `--background` and `--surface` are both
-  `#ffffff`; `--inset` (`#f5f4f0`) is the *one* neutral fill left, for the
-  quiet block on a page and the ground a drawing sits on. Ink is `#0d0d0d`,
-  muted `#6b6b6b`, faint `#9a9a96`. There is no dark theme.
-- **Hairlines are back, shadows are gone.** `--line` (10% ink) separates rows
-  and sections; `--line-2` (25%) is the edge of something you can press.
-  `.card` is a white box with a hairline and `--radius` (14px) corners — no
-  `box-shadow` anywhere on the public site, and `--shadow` no longer exists.
-  `.card-lift` sharpens the edge on hover rather than lifting the card.
-  `.row-divide` between rows is where most of the structure now lives.
-- **Two typefaces, and a label is not a third.** Archivo (sans, body and UI)
-  and Lora (serif, every heading), both with their real italics. A kicker, a
-  date, a count, a duration is `.label`: Archivo 11px/600, uppercase, `.14em`.
-  Display sizes are tight — an `h1` is `clamp(42px,6.4vw,78px)` at 1.02 and
-  `-.025em`, a section `h2` 40px at 1.08. No monospace, no third family.
-- **Colour has four jobs, and they are all at rest.** The palette is unchanged
-  (`PALETTE` in `lib/palette.ts`, the `--accent*` variables in
-  `app/globals.css`, kept in step by hand), but it no longer waits for a
-  pointer:
-  1. **The rooms** on the index — one card per thing the club holds, each
-     filled with its own accent (`components/Motifs.tsx`, `lib/rooms.ts`).
-  2. **One block per page**: the primary button and the library offer in
-     indigo, the quote band in periwinkle, a Learn track in green/indigo/
-     orange, a `:::do` in green. One, not three.
-  3. **A state**: `.pill-free` (green) for free or live, `.pill-notion`
-     (periwinkle) for a checked source, `.pill-fill` for a selected filter.
-  4. **The footer marquee**, cycling the palette because it is pleasant.
-
-  Everything else stays black on white. Never colour body copy, a heading, a
-  border or a section background, and never introduce a hex outside the
-  palette.
-- **A filled block redefines its own tokens, it does not special-case its
-  children.** Put `.block-colour` (white type) or `.block-pale` (near-black
-  type) on the fill and `--foreground`, `--muted` and `--line` are corrected
-  inside it, so a `.label` or a `.pill` in there needs nothing. Two traps,
-  both of which have already caught somebody: a Tailwind utility loses to
-  these plain-CSS classes, so use `.btn-on-colour` rather than `bg-white`;
-  and `bg-foreground` inside `.block-colour` resolves to *white*, so a
-  near-black fill has to be a literal.
-- **Hover still answers the pointer.** `accentHover(key)` and
-  `accentHoverText(key)` from `Motifs.tsx` are unchanged and still pick from
-  the whole palette on a stable key. Green is the fallback and the focus ring.
-- **The drawings are code, and they move.** Nothing on this site is a stock
-  illustration, an icon set or a gradient. `lib/illus/drawers.ts` holds seven
-  drawers — `letters`, `frames`, `sheet`, `grid`, `path`, `lines`, `orbit`,
-  plus `hero` — each a pure, periodic function of `t` in seconds that draws
-  one of the club's own motifs with a single ink. `<Illustration>` runs them:
-  **one requestAnimationFrame for the whole page**, a canvas joins it only
-  while on screen, and `still="<key>"` freezes one at a seeded instant, which
-  is what a newsletter or Learn cover is. It deliberately does not touch
-  `components/postlab/clock.ts`, so no public page needs a `<ClockRunner />`.
-  Extend the club's drawn language rather than adding a new decorative kind.
-- **Motifs:** circled letters (`CircleLetter`, a hairline circle now), the
-  letter marquee, the `Boxed` pill, `.label` kickers, `PageHeader` at the top
-  of every interior page, `Room` on the index.
+- **The palette is the survey's, in pairs.** `--sun #ffd94b`, `--sky
+  #bfe6f2`, `--red #ef5b32` carry ink type; `--indigo #4b4bf0` and
+  `--maroon #7b1f24` carry paper type; `--lilac`, `--salmon` and `--paper
+  #f3eddb` are the small blocks. Ink `#0c0c0c`, page `#fbfbf9`. A full-bleed
+  field is `.field-<colour>`, which also redefines `--foreground`, `--muted`
+  and `--line` for whatever sits on it (same trick as `.block-colour`/
+  `.block-pale`, which still work and are re-pointed). Tailwind names:
+  `sun sky tomato ultra lilac maroon salmon paper ink`. Never a hex outside
+  that list on a public page.
+- **Two faces.** Lora, bold, for every heading (the orbit cards' voice);
+  Archivo Narrow for the body, every control, and *poster type* — `.poster`,
+  700, `-0.05em`, leading `.82` — for a room's name, a number, the wordmark,
+  the quote band. `<em>` / `*emphasis*` is Lora italic, never a highlight.
+- **Display type is printed.** `components/Ink.tsx` (mounted once, in the
+  root layout) defines the `ink-{s,m,l}{0,1,2}` and `boil{0,1,2}` SVG filters.
+  Every `.brand h1`, `h2.ink`, `.ink-l/-m/-s` is sampled onto a dot grid and
+  steps between three seeds (`step-end`), so it reads hand-printed; the dot
+  size steps up with the breakpoint so small screens stay legible. Keep it
+  light — the owner asked for a pixel edge that never breaks the letters.
+  Opt out with `.ink-none`. `.boil` wobbles hairlines and drawings.
+  Reduced motion freezes both.
+- **The orbit is the signature.** `Orbit` (Motifs) runs the `spiral` drawer:
+  a hairline winding inward with circled italic letters riding it. It sits
+  behind the home headline and beside every `PageHeader` title on a wide
+  screen. `LoopRule` runs `loop`, the newsletter's section break.
+  `CircleLetter` is a hairline circle with an italic letter (`.circle` is
+  the one thing allowed a radius).
+- **Furniture, not decoration:** `.blueprint` (the module grid ruled in the
+  field's own ink), `RegMarks` (trim crosses at a block's corners),
+  `Asterisk`, `.outline-type`, `.handles` (the survey's four selection
+  squares, on hover). Nothing is rounded, nothing casts a shadow.
+- **Motion is stepped.** `--step-150/300/500` are sampled curves, set as the
+  default transition timing; the marquee moves in held frames.
+- **The rooms are posters** (`Room`): a field, the name in poster type, the
+  room's own drawer boiling in the middle, the outlined "the Motion Social
+  Club" stamp and an asterisk along the bottom, trim marks around. Colours are
+  fixed per room in `lib/rooms.ts`.
+- **The drawings are code, and they move.** `lib/illus/drawers.ts` holds the
+  drawers (`letters`, `frames`, `sheet`, `grid`, `path`, `lines`, `orbit`,
+  `hero`, `spiral`, `loop`), each a pure, periodic function of `t` drawn with
+  one ink; `<Illustration>` runs them on one shared requestAnimationFrame and
+  never touches `components/postlab/clock.ts`. Extend that language rather
+  than adding a new decorative kind.
 
 ## the Posts Studio (`/postlab`)
 

@@ -3,6 +3,7 @@ import { Archivo, Archivo_Narrow, Lora, Pirata_One } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { site } from "@/lib/data";
+import InkDefs from "@/components/Ink";
 
 /* The public site is set in Archivo Narrow — one condensed grotesque for
    display and body, loaded at the weights the brutalist scale actually uses.
@@ -51,6 +52,9 @@ export default function RootLayout({
       className={`${archivoNarrow.variable} ${archivo.variable} ${lora.variable} ${pirata.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* The print every .brand heading goes through, once per document:
+            the site, /links and the Studio's preview all reference it. */}
+        <InkDefs />
         {children}
         <Analytics />
       </body>

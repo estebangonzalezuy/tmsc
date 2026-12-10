@@ -44,7 +44,7 @@ export const ROOM_SPECS: RoomSpec[] = [
   {
     id: "stills",
     href: "/stills",
-    colour: "warm",
+    colour: "red",
     kind: "frames",
     section: "stills",
     navId: "stills",
@@ -52,7 +52,7 @@ export const ROOM_SPECS: RoomSpec[] = [
   {
     id: "clips",
     href: "/clips",
-    colour: "peri",
+    colour: "lilac",
     kind: "sheet",
     section: "clips",
     navId: "clips",
@@ -60,7 +60,7 @@ export const ROOM_SPECS: RoomSpec[] = [
   {
     id: "fundamentals",
     href: "/fundamentals",
-    colour: "paper",
+    colour: "salmon",
     kind: "grid",
     section: "fundamentals",
     navId: "fundamentals",
@@ -68,7 +68,7 @@ export const ROOM_SPECS: RoomSpec[] = [
   {
     id: "learn",
     href: "/learn",
-    colour: "green",
+    colour: "maroon",
     kind: "path",
     section: "learn",
     navId: "learn",
@@ -76,7 +76,7 @@ export const ROOM_SPECS: RoomSpec[] = [
   {
     id: "newsletter",
     href: "/newsletter",
-    colour: "cream",
+    colour: "sun",
     kind: "lines",
     section: "archive",
     navId: "newsletter",
@@ -84,7 +84,7 @@ export const ROOM_SPECS: RoomSpec[] = [
   {
     id: "practice",
     href: "/practice",
-    colour: "ink",
+    colour: "sky",
     kind: "orbit",
     section: "practiceExercises",
     navId: "practice",

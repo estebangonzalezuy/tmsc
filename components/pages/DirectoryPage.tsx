@@ -27,7 +27,8 @@ export default function DirectoryPage() {
   return (
     <>
       <PageHeader
-        label={`${directory?.label ?? "the Directory"} · ${manifest.total} entries · ${collections.length} collections`}
+        label={`${manifest.total} entries · ${collections.length} collections`}
+        title={directory?.label ?? "the Directory"}
         intro={
           directory?.intro ??
           "Every answer to every beginner question is online already, spread across a thousand tabs nobody keeps. The Directory is the club's attempt to hold it in one place: organised, filterable, and honest about where each entry came from."

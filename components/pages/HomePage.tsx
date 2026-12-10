@@ -4,8 +4,11 @@ import Link from "next/link";
 import { hiddenSet, studioSection, useContent } from "@/components/content";
 import Cta from "@/components/Cta";
 import {
-  Label,
+  Emphasize,
   LetterMarquee,
+  LoopRule,
+  Orbit,
+  RegMarks,
   Room,
   SectionHeading,
 } from "@/components/Motifs";
@@ -13,24 +16,8 @@ import OfferBlock from "@/components/learn/OfferBlock";
 import PostList from "@/components/PostList";
 import { ROOM_SPECS, type RoomCounts } from "@/lib/rooms";
 
-/* `*...*` is the yellow block. The highlighted run starts on its own line
-   so a long phrase does not leave a stub at the end of the sentence above,
-   and each wrapped line of that run is its own rectangle. */
 const FALLBACK_HEADLINE =
   "Tools change every week. *Criteria, craft and practice* don't.";
-
-function HeroHeadline({ text }: { text: string }) {
-  return text.split(/\*([^*]+)\*/g).map((part, i) =>
-    i % 2 ? (
-      <span key={i}>
-        <br />
-        <em>{part}</em>
-      </span>
-    ) : (
-      part
-    ),
-  );
-}
 
 export default function HomePage({
   counts = {},
@@ -56,34 +43,62 @@ export default function HomePage({
 
   return (
     <>
-      {/* Hero. The two rings that used to be seventeen positioned spans are
-          one canvas now (see lib/illus/drawers.ts), which is why they can be
-          this quiet and still turn. */}
+      {/* Hero: the orbit card, at the size of a screen. The spiral winds
+          behind the headline the way it winds behind "What the tech!", the
+          kicker sits over it in poster type, and the headline is printed. */}
       <section
         {...studioSection("site", "Site & links")}
-        className="block-colour bg-accent px-5 md:px-6 pt-14 md:pt-20 pb-16 md:pb-24"
+        className="relative flex min-h-[calc(100svh-3.5rem)] flex-col items-center justify-center overflow-hidden px-5 py-20 text-center md:px-6"
       >
-        <Label>{site.name}</Label>
-        <h1 className="hero-title mt-5 max-w-[18em] font-serif text-[clamp(2.7rem,7.4vw,6.4rem)] leading-[0.9] tracking-[-0.04em]">
-          <HeroHeadline text={site.headline || FALLBACK_HEADLINE} />
-        </h1>
-        <p className="mt-8 max-w-md text-base leading-relaxed md:text-lg">
-          {site.description}
-        </p>
-        <div className="mt-10 flex flex-wrap items-center gap-5">
-          <a
-            href={site.subscribe}
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-lg btn-on-colour"
-          >
-            Join the newsletter
-          </a>
-          <Link href="/about" className="textlink">
-            What is the club? →
-          </Link>
+        <Orbit
+          seed="hero"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[min(92vh,64rem)] w-[min(150vw,92rem)] -translate-x-1/2 -translate-y-1/2"
+        />
+        <div className="relative flex flex-col items-center">
+          <p className="poster text-[clamp(1.5rem,3vw,2.4rem)] leading-none">
+            <em className="mr-[0.2em]">the</em>Motion Social Club&rsquo;s
+          </p>
+          <h1 className="mt-5 max-w-[11em] font-serif text-[clamp(2.9rem,7.6vw,6.9rem)] leading-[0.92]">
+            <Emphasize text={site.headline || FALLBACK_HEADLINE} />
+          </h1>
+          <p className="poster mt-8 max-w-[22em] text-[clamp(1.4rem,2.6vw,2.1rem)] leading-[0.95]">
+            {site.description}
+          </p>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-5">
+            <a
+              href={site.subscribe}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-lg btn-primary handles"
+            >
+              Join the newsletter
+            </a>
+            <Link href="/about" className="textlink">
+              What is the club? →
+            </Link>
+          </div>
         </div>
       </section>
+
+      {/* What the club is, in four numbers, set the way the survey sets its
+          count: poster figures on a sun field. */}
+      {!hidden.has("stats") && (
+        <section
+          {...studioSection("stats", "Stats")}
+          className="field-sun blueprint px-5 py-14 md:px-6 md:py-20"
+        >
+          <dl className="grid grid-cols-2 gap-y-10 md:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="pr-6">
+                <dd className="poster ink-m text-[clamp(3.5rem,8vw,6.5rem)] leading-[0.85] [font-variant-numeric:tabular-nums]">
+                  {s.value}
+                </dd>
+                <dt className="label mt-3">{s.label}</dt>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {/* The letters first. The club publishes these; the rooms are ways in. */}
       {!hidden.has("archive") && (
@@ -96,7 +111,7 @@ export default function HomePage({
               label="The newsletter"
               title={
                 <>
-                  The latest <em>letters</em>.
+                  The latest <em>letters</em>
                 </>
               }
             />
@@ -110,29 +125,37 @@ export default function HomePage({
         </section>
       )}
 
-      {/* The rooms. This is the index: the ways into the club. */}
+      {/* The rooms. This is the index: the ways into the club, as posters
+          pinned to a blueprint, trim marks at their corners. */}
       {visibleRooms.length > 0 && (
         <section
           {...studioSection("rooms", "Rooms")}
-          className="px-5 md:px-6 pb-8"
+          className="field-paper blueprint px-5 py-16 md:px-6 md:py-24"
         >
           {/* The count is read off the rooms rather than written down, so
               hiding one in the Studio doesn't leave the label lying. */}
-          <Label>
-            {visibleRooms.length} rooms, one club
-          </Label>
-          <div className="mt-6 grid gap-px border border-foreground bg-foreground sm:grid-cols-2">
+          <SectionHeading
+            label={`${visibleRooms.length} rooms, one club`}
+            title={
+              <>
+                Ways <em>in</em>
+              </>
+            }
+          />
+          <div className="mt-12 grid gap-10 sm:grid-cols-2 md:gap-14">
             {visibleRooms.map(({ spec, copy }, i) => (
-              <Room
-                key={spec.id}
-                href={spec.href}
-                number={String(i + 1).padStart(2, "0")}
-                name={copy.name}
-                line={copy.line}
-                count={counts[spec.id]}
-                colour={spec.colour}
-                kind={spec.kind}
-              />
+              <div key={spec.id} className="relative">
+                <RegMarks />
+                <Room
+                  href={spec.href}
+                  number={String(i + 1).padStart(2, "0")}
+                  name={copy.name}
+                  line={copy.line}
+                  count={counts[spec.id]}
+                  colour={spec.colour}
+                  kind={spec.kind}
+                />
+              </div>
             ))}
           </div>
         </section>
@@ -143,50 +166,29 @@ export default function HomePage({
       {!hidden.has("learn") && !hidden.has("nav:learn") && (
         <section
           {...studioSection("learn", "Learn")}
-          className="px-5 md:px-6 pb-20 md:pb-28"
+          className="px-5 md:px-6 py-16 md:py-24"
         >
           <OfferBlock compact />
         </section>
       )}
 
-      {/* What the club is, in four numbers. */}
-      {!hidden.has("stats") && (
-        <section
-          {...studioSection("stats", "Stats")}
-          className="px-5 md:px-6 pb-20 md:pb-28"
-        >
-          <dl className="grid grid-cols-2 border-y border-line md:grid-cols-4">
-            {stats.map((s, i) => (
-              <div
-                key={s.label}
-                className={`py-7 ${i % 2 === 1 ? "border-l border-line pl-7" : ""} md:border-l md:pl-7 md:first:border-l-0 md:first:pl-0 ${
-                  i > 1 ? "border-t border-line md:border-t-0" : ""
-                }`}
-              >
-                <dd className="font-serif text-[2.5rem] leading-none tracking-tight">
-                  {s.value}
-                </dd>
-                <dt className="label mt-2.5">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      {/* Quote band — the one full-bleed block of colour on the page. */}
+      {/* Quote band — a red sheet, the quote printed across it in poster
+          type, trim marks inside the corners. */}
       {!hidden.has("quotes") && quotes.length > 0 && (
         <section
           {...studioSection("quotes", "Quotes")}
-          className="bg-accent-warm px-5 py-16 text-black md:px-6 md:py-24"
+          className="field-red blueprint relative px-5 py-20 md:px-6 md:py-28"
         >
-          <p className="max-w-[16em] font-serif text-[clamp(2rem,5vw,4.25rem)] leading-[0.92] tracking-[-0.034em]">
+          <RegMarks inset="22px" />
+          <p className="poster ink-l mx-auto max-w-[14em] text-center text-[clamp(2.6rem,7vw,6.5rem)] leading-[0.86]">
             {quotes[0]}
           </p>
         </section>
       )}
 
+      <LoopRule className="pt-14" />
       <Cta />
-      <LetterMarquee text={`${site.name.toUpperCase()} · `} />
+      <LetterMarquee text={site.name} />
     </>
   );
 }
