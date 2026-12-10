@@ -117,7 +117,10 @@ and is left alone on purpose.
 - **Furniture, not decoration:** `.blueprint` (the module grid ruled in the
   field's own ink), `RegMarks` (trim crosses at a block's corners),
   `Asterisk`, `.outline-type`, `.handles` (the survey's four selection
-  squares, on hover). Nothing is rounded, nothing casts a shadow.
+  squares, on hover). Nothing is rounded, nothing casts a shadow, and a box
+  has no outline: `.card`, `.inset` and `.pill` are told apart by a flat fill
+  (paper on the page, a tint of the field's ink on a colour). Hairlines are
+  for rules between rows, not edges round a box.
 - **Motion is stepped.** `--step-150/300/500` are sampled curves, set as the
   default transition timing; the marquee moves in held frames.
 - **The rooms are posters** (`Room`): a field, the name in poster type, the

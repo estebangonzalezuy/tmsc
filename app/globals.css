@@ -270,7 +270,9 @@
   font-family: var(--font-archivo-narrow), "Arial Narrow", sans-serif;
   font-size: 12px;
   letter-spacing: 0.01em;
-  border-color: currentColor;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--foreground) 8%, transparent);
+  color: var(--foreground);
   padding: 0.2rem 0.5rem;
 }
 
@@ -349,11 +351,20 @@
   border-color: var(--ink);
   color: var(--white);
 }
+/* Boxes have no outline: a box is told apart by a flat fill, the way the
+   survey's blocks are. A card is paper on the white page, and on a coloured
+   field it is a whisper of the field's own ink. */
+.brand .card,
 .brand .inset {
-  border: 1px solid var(--line);
+  border-color: transparent;
+  background: var(--paper);
 }
-.brand .card {
-  border-color: var(--ink);
+.brand .inset .inset,
+.brand .card .inset {
+  background: color-mix(in srgb, var(--ink) 5%, var(--paper));
+}
+.brand :is(.block-colour, .block-pale, [class*="field-"]) :is(.card, .inset) {
+  background: color-mix(in srgb, var(--foreground) 9%, transparent);
 }
 .brand img,
 .brand video {

@@ -112,7 +112,7 @@ export default function LearnPage() {
         {/* A track is a room of its own, so it is built like one: the club's
             colour at rest, a drawing running in it, the name on the type it
             is set in everywhere else. */}
-        <div className="mt-10 grid gap-px border border-foreground bg-foreground md:grid-cols-3">
+        <div className="mt-10 grid gap-4 md:grid-cols-3">
           {tracks.map((t, i) => {
             const block = TRACK_COLOURS[i % TRACK_COLOURS.length];
             return (
