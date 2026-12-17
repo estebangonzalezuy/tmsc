@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 // Motion, Now (the survey report) is built in the playground app and served here as a
-// zone: /motionnow plus the playground's own assets (/playground-static/*) and the fonts it
+// zone: /motionnow (and /mntakeaways, the same report opened on its Takeaways) plus the playground's own assets (/playground-static/*) and the fonts it
 // shares (/shared/fonts/mb/*) are passed through to it, so the address stays on this domain.
 const PLAYGROUND = process.env.PLAYGROUND_ORIGIN ?? "https://playground.estebangonzalez.co";
 
@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/references", destination: "/references/index.html" },
       { source: "/motionnow", destination: `${PLAYGROUND}/motionnow` },
+      { source: "/mntakeaways", destination: `${PLAYGROUND}/mntakeaways` },
       { source: "/playground-static/:path+", destination: `${PLAYGROUND}/playground-static/:path+` },
       { source: "/shared/fonts/mb/:path+", destination: `${PLAYGROUND}/shared/fonts/mb/:path+` },
     ];
