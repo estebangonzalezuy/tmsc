@@ -6,13 +6,13 @@ import Cta from "@/components/Cta";
 import {
   Emphasize,
   LoopRule,
-  Orbit,
   RegMarks,
   RoomIndex,
   SectionHeading,
 } from "@/components/Motifs";
 import OfferBlock from "@/components/learn/OfferBlock";
-import PostList from "@/components/PostList";
+import Letters from "@/components/Letters";
+import Pieces from "@/components/Pieces";
 import { ROOM_SPECS, type RoomCounts, type RoomPreviews } from "@/lib/rooms";
 
 const FALLBACK_HEADLINE =
@@ -26,9 +26,8 @@ export default function HomePage({
   previews?: RoomPreviews;
 }) {
   const content = useContent();
-  const { site, archive, quotes, stats, practiceExercises } = content;
+  const { site, quotes, stats, practiceExercises } = content;
   const hidden = hiddenSet(content);
-  const latestPosts = archive.flatMap((y) => y.posts).slice(0, 5);
 
   /* A room follows the same two switches its nav link does: the content
      section behind it, and the Studio's own navigation toggle. A page the
@@ -44,28 +43,20 @@ export default function HomePage({
 
   return (
     <>
-      {/* Hero: the orbit card, at the size of a screen. The spiral winds
-          behind the headline the way it winds behind "What the tech!", the
-          kicker sits over it in poster type, and the headline is printed. */}
+      {/* Hero: the headline, printed, with the club's own pieces round it. */}
       <section
         {...studioSection("site", "Site & links")}
-        className="relative flex min-h-[calc(100svh-3.5rem)] flex-col items-center justify-center overflow-hidden px-5 py-20 text-center md:px-6"
+        className="relative flex h-[calc(100svh-3.5rem)] min-h-[36rem] flex-col items-center justify-center overflow-hidden px-5 text-center md:px-6"
       >
-        <Orbit
-          seed="hero"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[min(92vh,64rem)] w-[min(150vw,92rem)] -translate-x-1/2 -translate-y-1/2"
-        />
-        <div className="relative flex flex-col items-center">
-          <p className="poster text-[clamp(1.5rem,3vw,2.4rem)] leading-none">
+        <Pieces />
+        <div className="pointer-events-none relative flex flex-col items-center">
+          <p className="poster text-[clamp(1.4rem,2.4vw,2.1rem)] leading-none">
             <em className="mr-[0.2em]">the</em>Motion Social Club&rsquo;s
           </p>
-          <h1 className="mt-5 max-w-[11em] font-serif text-[clamp(2.9rem,7.6vw,6.9rem)] leading-[0.92]">
+          <h1 className="mt-4 max-w-[10.5em] font-serif text-[clamp(2.4rem,5.6vw,5.75rem)] leading-[0.95]">
             <Emphasize text={site.headline || FALLBACK_HEADLINE} />
           </h1>
-          <p className="poster mt-8 max-w-[22em] text-[clamp(1.4rem,2.6vw,2.1rem)] leading-[0.95]">
-            {site.description}
-          </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-5">
+          <div className="pointer-events-auto mt-7 flex flex-wrap items-center justify-center gap-5">
             <a
               href={site.subscribe}
               target="_blank"
@@ -101,28 +92,11 @@ export default function HomePage({
         </section>
       )}
 
-      {/* The letters first. The club publishes these; the rooms are ways in. */}
+      {/* The feed. What the club publishes is the body of the page; the rooms
+          are ways in. */}
       {!hidden.has("archive") && (
-        <section
-          {...studioSection("archive", "Newsletter archive")}
-          className="px-5 md:px-6 py-16 md:py-24"
-        >
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading
-              label="The newsletter"
-              title={
-                <>
-                  The latest <em>letters</em>
-                </>
-              }
-            />
-            <Link href="/newsletter" className="textlink">
-              Browse the full archive →
-            </Link>
-          </div>
-          <div className="mt-10">
-            <PostList posts={latestPosts} />
-          </div>
+        <section {...studioSection("archive", "Newsletter archive")}>
+          <Letters />
         </section>
       )}
 

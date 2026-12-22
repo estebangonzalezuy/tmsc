@@ -10,6 +10,7 @@
     "learn:build": "node scripts/learn/build.mjs",
     "fundamentals:build": "node scripts/fundamentals/build.mjs",
     "directory:build": "node scripts/directory/build.mjs",
+    "pieces:build": "node scripts/pieces/build.mjs",
     "references:build": "node scripts/references/build.mjs"
   },
   "dependencies": {
