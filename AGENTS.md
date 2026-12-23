@@ -94,8 +94,8 @@ and is left alone on purpose.
 
 - **The palette is the survey's, in pairs.** `--sun #ffd94b`, `--sky
   #bfe6f2`, `--red #ef5b32` carry ink type; `--indigo #4b4bf0` and
-  `--maroon #7b1f24` carry paper type; `--lilac`, `--salmon` and `--paper
-  #f3eddb` are the small blocks; `--mist #ebebe8` is the footer's light grey. Ink `#0c0c0c`, page `#fbfbf9`. A full-bleed
+  `--maroon #7b1f24` carry paper type; `--lilac` and `--salmon` are the small
+  blocks; `--paper` is the page's white, there is no cream; `--mist #ebebe8` is the footer's light grey. Ink `#0c0c0c`, page `#fbfbf9`. A full-bleed
   field is `.field-<colour>`, which also redefines `--foreground`, `--muted`
   and `--line` for whatever sits on it (same trick as `.block-colour`/
   `.block-pale`, which still work and are re-pointed). Tailwind names:
@@ -124,7 +124,8 @@ and is left alone on purpose.
   `Asterisk`, `.outline-type`, `.handles` (the survey's four selection
   squares, on hover). Nothing is rounded, nothing casts a shadow, and a box
   has no outline: `.card`, `.inset` and `.pill` are told apart by a flat fill
-  (paper on the page, a tint of the field's ink on a colour). Hairlines are
+  (white on the page, so only its space holds it; a tint of the field's ink on a
+  colour). Hairlines are
   for rules between rows, not edges round a box.
 - **The home is what the club publishes.** Its own pieces round the headline
   (`Pieces`), then the same ones by name with one at full size (`OnePiece`).

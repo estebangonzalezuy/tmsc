@@ -94,7 +94,7 @@
   --lilac: #cc84fc;
   --maroon: #7b1f24;
   --salmon: #f58f73;
-  --paper: #f3eddb;
+  --paper: var(--white);
   --mist: #ebebe8;
   --ink: #0c0c0c;
   --white: #fbfbf9;
@@ -369,7 +369,7 @@
   color: var(--white);
 }
 /* Boxes have no outline: a box is told apart by a flat fill, the way the
-   survey's blocks are. A card is paper on the white page, and on a coloured
+   survey's blocks are. A card is the white of the page, held by its space, and on a coloured
    field it is a whisper of the field's own ink. */
 .brand .card,
 .brand .inset {
