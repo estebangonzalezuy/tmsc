@@ -720,6 +720,21 @@ posts). `claude.mjs` reads both at run time, so tuning the writing is
 editing those files, not the prompts. Keep the hard rules last in the
 profile: they're appended to every system prompt for recency.
 
+## Where finished pieces are saved
+
+**Everything made for the club goes to Drive, always**: the owner's
+[Posts folder](https://drive.google.com/drive/folders/17ixfVJAgymPju596tRfGavNy7N23SEk6)
+(id `17ixfVJAgymPju596tRfGavNy7N23SEk6`). That means posts, carousels, videos,
+PDFs, captions, and the source that generates them. Save there without being
+asked, as well as showing the piece in the chat.
+
+- One subfolder per piece, dated: `YYYY-MM-DD_<piece>`.
+- Keep the original format (no conversion to Google Docs), and leave out
+  discarded versions.
+- If the upload fails or Drive isn't connected, say so; a session's own disk
+  is temporary.
+- Site code, copy and data still live in this repo, not in Drive.
+
 ## When adding or changing a section
 
 1. Mark its wrapper with `{...studioSection("<id>", "<Label>")}`.
