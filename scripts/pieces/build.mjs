@@ -1,15 +1,16 @@
 #!/usr/bin/env node
-/* Turns the letters' Substack covers into films the home can afford: a gif of
-   several megabytes becomes an mp4 of a few hundred kilobytes. Reads the
-   archive in content/site.json; writes public/pieces/<id>.{mp4,jpg} and
+/* Turns letters' Substack covers into films the home can afford: a gif of
+   several megabytes becomes an mp4 of a few hundred kilobytes. Reads which
+   letters from content/pieces/floating.json and their covers from the archive
+   in content/site.json; writes public/pieces/<id>.{mp4,jpg} and
    content/pieces/covers.json.
 
    A cover that already has its mp4 is left alone, which is also how a letter
    uses something better than its own cover: put the mp4 there yourself. Pass
    --force <id> to fetch one again.
 
-   A letter without a built cover still works, it just plays its gif, so this
-   can run whenever. Needs ffmpeg and ffprobe. Not part of `npm run build`. */
+   A letter listed there stays off the home until this has run. Needs ffmpeg
+   and ffprobe. Not part of `npm run build`. */
 
 import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -61,7 +62,13 @@ async function build(post) {
   return [id, { width, height, ground: `#${corner.stdout.subarray(0, 3).toString("hex")}` }];
 }
 
-const queue = site.archive.flatMap((y) => y.posts);
+const letters = new Map(site.archive.flatMap((y) => y.posts).map((p) => [p.href, p]));
+const queue = JSON.parse(readFileSync(join(root, "content", "pieces", "floating.json"), "utf8")).map(
+  ({ href }) => {
+    if (!letters.has(href)) throw new Error(`No letter in the archive at ${href}`);
+    return letters.get(href);
+  },
+);
 const built = new Map();
 await Promise.all(
   Array.from({ length: 4 }, async () => {

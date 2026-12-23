@@ -558,13 +558,14 @@
   }
 }
 
-/* ---- the home: the pieces round the headline, and the letters under it */
+/* ---- the home: the pieces round the headline, then one at full size */
 .piece {
   position: absolute;
   left: var(--dx);
   top: var(--dy);
   width: var(--dw);
   translate: -50% -50%;
+  background-size: cover;
 }
 @media (max-width: 820px) {
   .piece {
@@ -579,27 +580,54 @@
   height: 100%;
   object-fit: cover;
 }
-.letter {
+.one-piece {
+  display: grid;
+  min-height: max(calc(100svh - 3.5rem), 36rem);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.one-piece li button {
   display: block;
-}
-/* One height for every cover: see components/Letters.tsx. */
-.letter-cover {
-  display: block;
-  height: 0;
-  overflow: hidden;
-  transition: height 0.5s var(--step-500);
-}
-.letter[data-open] .letter-cover {
-  height: min(56.25vw, 46svh);
-}
-.letter-cover :is(video, img) {
   width: 100%;
-  height: min(56.25vw, 46svh);
+  padding: 5px 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: clamp(18px, 1.75vw, 27px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  opacity: 0.6;
+}
+.one-piece li button:hover,
+.one-piece li button[aria-current="true"] {
+  opacity: 1;
+}
+.one-piece li button[aria-current="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.one-piece-view {
+  position: relative;
+  background: center / contain no-repeat;
+}
+.one-piece-view video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
-@media (prefers-reduced-motion: reduce) {
-  .letter-cover {
-    transition: none;
+@media (max-width: 820px) {
+  .one-piece {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .one-piece-view {
+    order: -1;
+    height: 42svh;
+  }
+  .one-piece li button {
+    padding: 8px 0;
   }
 }
 

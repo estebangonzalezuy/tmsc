@@ -11,8 +11,9 @@ import {
   SectionHeading,
 } from "@/components/Motifs";
 import OfferBlock from "@/components/learn/OfferBlock";
-import Letters from "@/components/Letters";
+import OnePiece from "@/components/OnePiece";
 import Pieces from "@/components/Pieces";
+import PostList from "@/components/PostList";
 import { ROOM_SPECS, type RoomCounts, type RoomPreviews } from "@/lib/rooms";
 
 const FALLBACK_HEADLINE =
@@ -26,8 +27,9 @@ export default function HomePage({
   previews?: RoomPreviews;
 }) {
   const content = useContent();
-  const { site, quotes, stats, practiceExercises } = content;
+  const { site, archive, quotes, stats, practiceExercises } = content;
   const hidden = hiddenSet(content);
+  const latestPosts = archive.flatMap((y) => y.posts).slice(0, 5);
 
   /* A room follows the same two switches its nav link does: the content
      section behind it, and the Studio's own navigation toggle. A page the
@@ -72,6 +74,11 @@ export default function HomePage({
         </div>
       </section>
 
+      {/* The same pieces by name, one of them at full size. */}
+      <section {...studioSection("site", "Site & links")}>
+        <OnePiece />
+      </section>
+
       {/* What the club is, in four numbers, set the way the survey sets its
           count: poster figures on a sun field. */}
       {!hidden.has("stats") && (
@@ -92,11 +99,28 @@ export default function HomePage({
         </section>
       )}
 
-      {/* The feed. What the club publishes is the body of the page; the rooms
-          are ways in. */}
+      {/* The letters first. The club publishes these; the rooms are ways in. */}
       {!hidden.has("archive") && (
-        <section {...studioSection("archive", "Newsletter archive")}>
-          <Letters />
+        <section
+          {...studioSection("archive", "Newsletter archive")}
+          className="px-5 md:px-6 py-16 md:py-24"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionHeading
+              label="The newsletter"
+              title={
+                <>
+                  The latest <em>letters</em>
+                </>
+              }
+            />
+            <Link href="/newsletter" className="textlink">
+              Browse the full archive →
+            </Link>
+          </div>
+          <div className="mt-10">
+            <PostList posts={latestPosts} />
+          </div>
         </section>
       )}
 
