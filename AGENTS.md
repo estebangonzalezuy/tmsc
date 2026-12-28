@@ -735,24 +735,26 @@ asked, as well as showing the piece in the chat.
   is temporary.
 - Site code, copy and data still live in this repo, not in Drive.
 
-**Then add it to the gallery, always**: "Piezas del club", the owner's private
-[review page](https://claude.ai/artifact/7FEwzpnhwSDNexX1gDGU3W), where they
-see every piece and mark it without opening Drive. A piece isn't delivered
-until it's there. Grok's pieces go in too, whenever its Drive folders are read.
+**Then add it to the board, always**: "Tablero del club", the owner's private
+[FigJam-style board](https://claude.ai/artifact/7FEwzpnhwSDNexX1gDGU3W), with
+two tabs: Referencias, and Contenido, where they watch every piece and approve
+it without opening Drive. A piece isn't delivered until it's in Contenido.
+Grok's pieces go in too, whenever its Drive folders are read.
 
-- One entry per piece in the artifact's `piezas.json`: a new `id` and `k`,
-  title, batch, author, date, caption, Drive folder link, `st: "revisar"`.
-  Its slides are one light video, `v<k>.mp4`, plus stills on a sheet,
-  `s<n>.jpg`. `build.py` and `pack.py`, in `galeria-fuente.zip` in the Drive
-  folder `2026-12-28_galeria-piezas`, make both and show the format.
+- One entry per piece in the artifact's `piezas.json`, appended at the end of
+  its batch (`lote`): a new `id` and `k`, `st: "revisar"`, one light video
+  `v<k>.mp4`, and its stills in `c-atlas*.jpg` and `cNN.json`. The format, the
+  page and its scripts are in `tablero-fuente.zip`, in the Drive folder
+  `2026-12-28_galeria-piezas`; its `LEEME.md` explains them.
 - Read the live `piezas.json` first and republish only the files that change.
   Never renumber or rename an existing `k` or `id`: decisions hang off the `id`.
-- The owner's decisions and notes are in the page's database, collection
-  `estado`. Read them before reworking a piece; never overwrite them.
+- The page's database holds the owner's work: `estado` (decisions and notes),
+  `pos` (what they moved) and `own` (stickies, text, drawings, images). Read
+  `estado` before reworking a piece; never overwrite any of the three.
 - Approved there means approved, not published: nothing is posted, scheduled
   or shared without the owner's explicit yes.
 - Leave out Human + Tool (the owner's personal profile) and anything private.
-- If the gallery can't be updated, say so.
+- If the board can't be updated, say so.
 
 ## When adding or changing a section
 
