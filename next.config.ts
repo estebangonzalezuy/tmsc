@@ -10,7 +10,12 @@ const nextConfig: NextConfig = {
   // the nav for months and is in old newsletter issues, so it forwards rather
   // than 404s. Permanent, because it is not coming back.
   async redirects() {
-    return [{ source: "/resources", destination: "/directory", permanent: true }];
+    return [
+      { source: "/resources", destination: "/directory", permanent: true },
+      // The owner's private board. Only a short address: the board itself asks
+      // for their Claude session. Temporary, so it can point elsewhere later.
+      { source: "/tablero", destination: "https://claude.ai/artifact/7FEwzpnhwSDNexX1gDGU3W", permanent: false },
+    ];
   },
   // The references shelf is plain HTML in public/references/ (built by
   // scripts/references/build.mjs). public/ does no directory-index
