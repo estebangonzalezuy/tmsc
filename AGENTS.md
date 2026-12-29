@@ -101,6 +101,9 @@ and is left alone on purpose.
   `.block-pale`, which still work and are re-pointed). Tailwind names:
   `sun sky tomato ultra lilac maroon salmon paper mist ink`. Never a hex outside
   that list on a public page.
+- **Acid is retired, for good.** The owner's rule: never use `#E4FC24` (Acid,
+  alone or paired with ink) in anything made for the club, on the site or off
+  it: posts, reels, covers, the board. Reach for periwinkle, orange or yellow.
 - **Two faces.** Lora, bold, for every heading (the orbit cards' voice);
   Archivo Narrow for the body, every control, and *poster type* — `.poster`,
   700, `-0.05em`, leading `.82` — for a room's name, a number, the wordmark,
