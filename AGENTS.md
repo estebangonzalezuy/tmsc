@@ -758,6 +758,15 @@ Grok's pieces go in too, whenever its Drive folders are read.
   or shared without the owner's explicit yes.
 - Leave out Human + Tool (the owner's personal profile) and anything private.
 - If the board can't be updated, say so.
+- Grok can't open the board, so keep it a readable copy in Drive, in
+  `tablero-para-grok` inside the Posts folder: `TABLERO.md` (decision, caption
+  and folder of every piece) and contact sheets. Renew it with every board
+  update. The Posts folder opens to anyone with the link, so nothing from
+  Referencias, the owner's stickies or their notes goes in the copy.
+
+**The newsletter's address is always `themotionsocialclub.substack.com`**, on
+slides, in captions and in every link. Never `humanandmotion.substack.com`: the
+first one redirects to it, so post paths work too.
 
 ## When adding or changing a section
 
