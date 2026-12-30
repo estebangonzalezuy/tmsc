@@ -3361,6 +3361,136 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "young-sherlock",
+      "title": "Young Sherlock",
+      "credit": "Imaginary Forces, for Prime Video",
+      "year": "2026",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://imaginaryforces.com/project/young-sherlock-2026",
+        "platform": "other"
+      },
+      "duration": 60,
+      "width": 1920,
+      "height": 804,
+      "cover": "t00052593",
+      "frames": [
+        {
+          "id": "t00003843",
+          "t": 3.843,
+          "file": "t00003843.webp",
+          "mid": "t00003843.mid.webp",
+          "thumb": "t00003843.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00009010",
+          "t": 9.01,
+          "file": "t00009010.webp",
+          "mid": "t00009010.mid.webp",
+          "thumb": "t00009010.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00016427",
+          "t": 16.427,
+          "file": "t00016427.webp",
+          "mid": "t00016427.mid.webp",
+          "thumb": "t00016427.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00020427",
+          "t": 20.427,
+          "file": "t00020427.webp",
+          "mid": "t00020427.mid.webp",
+          "thumb": "t00020427.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00025177",
+          "t": 25.177,
+          "file": "t00025177.webp",
+          "mid": "t00025177.mid.webp",
+          "thumb": "t00025177.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00032093",
+          "t": 32.093,
+          "file": "t00032093.webp",
+          "mid": "t00032093.mid.webp",
+          "thumb": "t00032093.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00038593",
+          "t": 38.593,
+          "file": "t00038593.webp",
+          "mid": "t00038593.mid.webp",
+          "thumb": "t00038593.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00041343",
+          "t": 41.343,
+          "file": "t00041343.webp",
+          "mid": "t00041343.mid.webp",
+          "thumb": "t00041343.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00043760",
+          "t": 43.76,
+          "file": "t00043760.webp",
+          "mid": "t00043760.mid.webp",
+          "thumb": "t00043760.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00048760",
+          "t": 48.76,
+          "file": "t00048760.webp",
+          "mid": "t00048760.mid.webp",
+          "thumb": "t00048760.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00052593",
+          "t": 52.593,
+          "file": "t00052593.webp",
+          "mid": "t00052593.mid.webp",
+          "thumb": "t00052593.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
