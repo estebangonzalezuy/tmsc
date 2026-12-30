@@ -1971,6 +1971,166 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "google-doodle-salsa",
+      "title": "Google Doodle: Salsa",
+      "credit": "Ordinary Folk, for Google",
+      "year": "2025",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://www.ordinaryfolk.co/project/google-doodle-salsa",
+        "platform": "other"
+      },
+      "duration": 6.67,
+      "width": 1080,
+      "height": 1080,
+      "cover": "t00002750",
+      "frames": [
+        {
+          "id": "t00000083",
+          "t": 0.083,
+          "file": "t00000083.webp",
+          "mid": "t00000083.mid.webp",
+          "thumb": "t00000083.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00000417",
+          "t": 0.417,
+          "file": "t00000417.webp",
+          "mid": "t00000417.mid.webp",
+          "thumb": "t00000417.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00001083",
+          "t": 1.083,
+          "file": "t00001083.webp",
+          "mid": "t00001083.mid.webp",
+          "thumb": "t00001083.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00001417",
+          "t": 1.417,
+          "file": "t00001417.webp",
+          "mid": "t00001417.mid.webp",
+          "thumb": "t00001417.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00002083",
+          "t": 2.083,
+          "file": "t00002083.webp",
+          "mid": "t00002083.mid.webp",
+          "thumb": "t00002083.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00002417",
+          "t": 2.417,
+          "file": "t00002417.webp",
+          "mid": "t00002417.mid.webp",
+          "thumb": "t00002417.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00002750",
+          "t": 2.75,
+          "file": "t00002750.webp",
+          "mid": "t00002750.mid.webp",
+          "thumb": "t00002750.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00003417",
+          "t": 3.417,
+          "file": "t00003417.webp",
+          "mid": "t00003417.mid.webp",
+          "thumb": "t00003417.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00004083",
+          "t": 4.083,
+          "file": "t00004083.webp",
+          "mid": "t00004083.mid.webp",
+          "thumb": "t00004083.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00004417",
+          "t": 4.417,
+          "file": "t00004417.webp",
+          "mid": "t00004417.mid.webp",
+          "thumb": "t00004417.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00005417",
+          "t": 5.417,
+          "file": "t00005417.webp",
+          "mid": "t00005417.mid.webp",
+          "thumb": "t00005417.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00005750",
+          "t": 5.75,
+          "file": "t00005750.webp",
+          "mid": "t00005750.mid.webp",
+          "thumb": "t00005750.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00006083",
+          "t": 6.083,
+          "file": "t00006083.webp",
+          "mid": "t00006083.mid.webp",
+          "thumb": "t00006083.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00006417",
+          "t": 6.417,
+          "file": "t00006417.webp",
+          "mid": "t00006417.mid.webp",
+          "thumb": "t00006417.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
