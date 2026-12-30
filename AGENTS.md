@@ -609,6 +609,10 @@ the film again is what lets you cut more frames into it. The Curator gives it
 a `key` per project so switching remounts it rather than an effect chasing the
 prop.
 
+A daily run also adds projects: the owner approves them with Grok, and Claude
+cuts them from an open video file with `scripts/stills/extract.mjs` and
+publishes. Follow "The daily run" in `docs/THE-STILLS.md`.
+
 Everything the site renders goes through `frameSrc`/`scrubSrc` and the
 `assetBase` field, so moving the images off the repo later is that one string.
 
