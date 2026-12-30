@@ -2291,6 +2291,166 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "google-world-cup-doodles",
+      "title": "Google: World Cup Doodles",
+      "credit": "Ordinary Folk, for Google",
+      "year": "2026",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://www.ordinaryfolk.co/project/google-world-cup-doodles",
+        "platform": "other"
+      },
+      "duration": 11.9,
+      "width": 1080,
+      "height": 1080,
+      "cover": "t00007100",
+      "frames": [
+        {
+          "id": "t00000744",
+          "t": 0.744,
+          "file": "t00000744.webp",
+          "mid": "t00000744.mid.webp",
+          "thumb": "t00000744.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00001800",
+          "t": 1.8,
+          "file": "t00001800.webp",
+          "mid": "t00001800.mid.webp",
+          "thumb": "t00001800.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00002826",
+          "t": 2.826,
+          "file": "t00002826.webp",
+          "mid": "t00002826.mid.webp",
+          "thumb": "t00002826.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00003421",
+          "t": 3.421,
+          "file": "t00003421.webp",
+          "mid": "t00003421.mid.webp",
+          "thumb": "t00003421.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00004016",
+          "t": 4.016,
+          "file": "t00004016.webp",
+          "mid": "t00004016.mid.webp",
+          "thumb": "t00004016.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00005206",
+          "t": 5.206,
+          "file": "t00005206.webp",
+          "mid": "t00005206.mid.webp",
+          "thumb": "t00005206.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00006099",
+          "t": 6.099,
+          "file": "t00006099.webp",
+          "mid": "t00006099.mid.webp",
+          "thumb": "t00006099.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00007100",
+          "t": 7.1,
+          "file": "t00007100.webp",
+          "mid": "t00007100.mid.webp",
+          "thumb": "t00007100.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00007586",
+          "t": 7.586,
+          "file": "t00007586.webp",
+          "mid": "t00007586.mid.webp",
+          "thumb": "t00007586.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00008181",
+          "t": 8.181,
+          "file": "t00008181.webp",
+          "mid": "t00008181.mid.webp",
+          "thumb": "t00008181.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00008776",
+          "t": 8.776,
+          "file": "t00008776.webp",
+          "mid": "t00008776.mid.webp",
+          "thumb": "t00008776.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00009371",
+          "t": 9.371,
+          "file": "t00009371.webp",
+          "mid": "t00009371.mid.webp",
+          "thumb": "t00009371.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00010859",
+          "t": 10.859,
+          "file": "t00010859.webp",
+          "mid": "t00010859.mid.webp",
+          "thumb": "t00010859.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00011454",
+          "t": 11.454,
+          "file": "t00011454.webp",
+          "mid": "t00011454.mid.webp",
+          "thumb": "t00011454.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
