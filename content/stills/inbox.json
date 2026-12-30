@@ -126,6 +126,12 @@
       "result": "added",
       "id": "nba-finals",
       "date": "2026-12-30"
+    },
+    {
+      "source": "https://archive.animade.tv/work/bbc-hitachi-journey-of-electricity",
+      "result": "added",
+      "id": "the-journey-of-electricity",
+      "date": "2026-12-30"
     }
   ]
 }

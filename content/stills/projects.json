@@ -4301,6 +4301,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "the-journey-of-electricity",
+      "title": "The Journey of Electricity",
+      "credit": "Animade, for BBC StoryWorks and Hitachi Energy",
+      "year": "",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://archive.animade.tv/work/bbc-hitachi-journey-of-electricity",
+        "platform": "other"
+      },
+      "duration": 33.13,
+      "width": 1920,
+      "height": 720,
+      "cover": "t00016510",
+      "frames": [
+        {
+          "id": "t00001177",
+          "t": 1.177,
+          "file": "t00001177.webp",
+          "mid": "t00001177.mid.webp",
+          "thumb": "t00001177.thumb.webp",
+          "w": 1600,
+          "h": 600,
+          "origin": "auto"
+        },
+        {
+          "id": "t00003177",
+          "t": 3.177,
+          "file": "t00003177.webp",
+          "mid": "t00003177.mid.webp",
+          "thumb": "t00003177.thumb.webp",
+          "w": 1600,
+          "h": 600,
+          "origin": "auto"
+        },
+        {
+          "id": "t00003927",
+          "t": 3.927,
+          "file": "t00003927.webp",
+          "mid": "t00003927.mid.webp",
+          "thumb": "t00003927.thumb.webp",
+          "w": 1600,
+          "h": 600,
+          "origin": "auto"
+        },
+        {
+          "id": "t00007093",
+          "t": 7.093,
+          "file": "t00007093.webp",
+          "mid": "t00007093.mid.webp",
+          "thumb": "t00007093.thumb.webp",
+          "w": 1600,
+          "h": 600,
+          "origin": "auto"
+        },
+        {
+          "id": "t00011760",
+          "t": 11.76,
+          "file": "t00011760.webp",
+          "mid": "t00011760.mid.webp",
+          "thumb": "t00011760.thumb.webp",
+          "w": 1600,
+          "h": 600,
+          "origin": "auto"
+        },
+        {
+          "id": "t00016510",
+          "t": 16.51,
+          "file": "t00016510.webp",
+          "mid": "t00016510.mid.webp",
+          "thumb": "t00016510.thumb.webp",
+          "w": 1600,
+          "h": 600,
+          "origin": "auto"
+        },
+        {
+          "id": "t00019343",
+          "t": 19.343,
+          "file": "t00019343.webp",
+          "mid": "t00019343.mid.webp",
+          "thumb": "t00019343.thumb.webp",
+          "w": 1600,
+          "h": 600,
+          "origin": "auto"
+        },
+        {
+          "id": "t00021427",
+          "t": 21.427,
+          "file": "t00021427.webp",
+          "mid": "t00021427.mid.webp",
+          "thumb": "t00021427.thumb.webp",
+          "w": 1600,
+          "h": 600,
+          "origin": "auto"
+        },
+        {
+          "id": "t00023343",
+          "t": 23.343,
+          "file": "t00023343.webp",
+          "mid": "t00023343.mid.webp",
+          "thumb": "t00023343.thumb.webp",
+          "w": 1600,
+          "h": 600,
+          "origin": "auto"
+        },
+        {
+          "id": "t00024677",
+          "t": 24.677,
+          "file": "t00024677.webp",
+          "mid": "t00024677.mid.webp",
+          "thumb": "t00024677.thumb.webp",
+          "w": 1600,
+          "h": 600,
+          "origin": "auto"
+        },
+        {
+          "id": "t00028343",
+          "t": 28.343,
+          "file": "t00028343.webp",
+          "mid": "t00028343.mid.webp",
+          "thumb": "t00028343.thumb.webp",
+          "w": 1600,
+          "h": 600,
+          "origin": "auto"
+        },
+        {
+          "id": "t00030677",
+          "t": 30.677,
+          "file": "t00030677.webp",
+          "mid": "t00030677.mid.webp",
+          "thumb": "t00030677.thumb.webp",
+          "w": 1600,
+          "h": 600,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
