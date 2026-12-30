@@ -4721,6 +4721,116 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "google-sans-flex",
+      "title": "Google Sans Flex",
+      "credit": "Studio Dumbar/DEPT®, for Google Design",
+      "year": "",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://studiodumbar.com/work/google-sans-flex",
+        "platform": "other"
+      },
+      "duration": 66.87,
+      "width": 1920,
+      "height": 1080,
+      "cover": "t00006260",
+      "frames": [
+        {
+          "id": "t00000927",
+          "t": 0.927,
+          "file": "t00000927.webp",
+          "mid": "t00000927.mid.webp",
+          "thumb": "t00000927.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00006260",
+          "t": 6.26,
+          "file": "t00006260.webp",
+          "mid": "t00006260.mid.webp",
+          "thumb": "t00006260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00015593",
+          "t": 15.593,
+          "file": "t00015593.webp",
+          "mid": "t00015593.mid.webp",
+          "thumb": "t00015593.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00022177",
+          "t": 22.177,
+          "file": "t00022177.webp",
+          "mid": "t00022177.mid.webp",
+          "thumb": "t00022177.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00027677",
+          "t": 27.677,
+          "file": "t00027677.webp",
+          "mid": "t00027677.mid.webp",
+          "thumb": "t00027677.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00035343",
+          "t": 35.343,
+          "file": "t00035343.webp",
+          "mid": "t00035343.mid.webp",
+          "thumb": "t00035343.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00038760",
+          "t": 38.76,
+          "file": "t00038760.webp",
+          "mid": "t00038760.mid.webp",
+          "thumb": "t00038760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00041677",
+          "t": 41.677,
+          "file": "t00041677.webp",
+          "mid": "t00041677.mid.webp",
+          "thumb": "t00041677.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00044177",
+          "t": 44.177,
+          "file": "t00044177.webp",
+          "mid": "t00044177.mid.webp",
+          "thumb": "t00044177.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
