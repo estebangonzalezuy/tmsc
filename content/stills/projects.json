@@ -4021,6 +4021,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "ant-man-and-the-wasp-quantumania-visual-r-d",
+      "title": "Ant-Man and the Wasp: Quantumania, Visual R&D",
+      "credit": "Panoply, for Marvel Studios",
+      "year": "2020",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://panoply.co.uk/cases/quantumania",
+        "platform": "other"
+      },
+      "duration": 165.71,
+      "width": 1920,
+      "height": 1080,
+      "cover": "t00099260",
+      "frames": [
+        {
+          "id": "t00028510",
+          "t": 28.51,
+          "file": "t00028510.webp",
+          "mid": "t00028510.mid.webp",
+          "thumb": "t00028510.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00037010",
+          "t": 37.01,
+          "file": "t00037010.webp",
+          "mid": "t00037010.mid.webp",
+          "thumb": "t00037010.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00041760",
+          "t": 41.76,
+          "file": "t00041760.webp",
+          "mid": "t00041760.mid.webp",
+          "thumb": "t00041760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00047010",
+          "t": 47.01,
+          "file": "t00047010.webp",
+          "mid": "t00047010.mid.webp",
+          "thumb": "t00047010.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00061260",
+          "t": 61.26,
+          "file": "t00061260.webp",
+          "mid": "t00061260.mid.webp",
+          "thumb": "t00061260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00076260",
+          "t": 76.26,
+          "file": "t00076260.webp",
+          "mid": "t00076260.mid.webp",
+          "thumb": "t00076260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00099260",
+          "t": 99.26,
+          "file": "t00099260.webp",
+          "mid": "t00099260.mid.webp",
+          "thumb": "t00099260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00103760",
+          "t": 103.76,
+          "file": "t00103760.webp",
+          "mid": "t00103760.mid.webp",
+          "thumb": "t00103760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00113260",
+          "t": 113.26,
+          "file": "t00113260.webp",
+          "mid": "t00113260.mid.webp",
+          "thumb": "t00113260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00119260",
+          "t": 119.26,
+          "file": "t00119260.webp",
+          "mid": "t00119260.mid.webp",
+          "thumb": "t00119260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00126260",
+          "t": 126.26,
+          "file": "t00126260.webp",
+          "mid": "t00126260.mid.webp",
+          "thumb": "t00126260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00138510",
+          "t": 138.51,
+          "file": "t00138510.webp",
+          "mid": "t00138510.mid.webp",
+          "thumb": "t00138510.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
