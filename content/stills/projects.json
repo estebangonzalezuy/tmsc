@@ -4581,6 +4581,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "butterfly",
+      "title": "Butterfly",
+      "credit": "Sarofsky, for Amazon",
+      "year": "2025",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://www.sarofsky.com/work/butterfly",
+        "platform": "other"
+      },
+      "duration": 60.06,
+      "width": 1920,
+      "height": 804,
+      "cover": "t00052843",
+      "frames": [
+        {
+          "id": "t00002093",
+          "t": 2.093,
+          "file": "t00002093.webp",
+          "mid": "t00002093.mid.webp",
+          "thumb": "t00002093.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00005177",
+          "t": 5.177,
+          "file": "t00005177.webp",
+          "mid": "t00005177.mid.webp",
+          "thumb": "t00005177.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00009677",
+          "t": 9.677,
+          "file": "t00009677.webp",
+          "mid": "t00009677.mid.webp",
+          "thumb": "t00009677.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00015927",
+          "t": 15.927,
+          "file": "t00015927.webp",
+          "mid": "t00015927.mid.webp",
+          "thumb": "t00015927.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00018927",
+          "t": 18.927,
+          "file": "t00018927.webp",
+          "mid": "t00018927.mid.webp",
+          "thumb": "t00018927.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00020927",
+          "t": 20.927,
+          "file": "t00020927.webp",
+          "mid": "t00020927.mid.webp",
+          "thumb": "t00020927.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00029510",
+          "t": 29.51,
+          "file": "t00029510.webp",
+          "mid": "t00029510.mid.webp",
+          "thumb": "t00029510.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00032343",
+          "t": 32.343,
+          "file": "t00032343.webp",
+          "mid": "t00032343.mid.webp",
+          "thumb": "t00032343.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00038177",
+          "t": 38.177,
+          "file": "t00038177.webp",
+          "mid": "t00038177.mid.webp",
+          "thumb": "t00038177.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00041510",
+          "t": 41.51,
+          "file": "t00041510.webp",
+          "mid": "t00041510.mid.webp",
+          "thumb": "t00041510.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00044843",
+          "t": 44.843,
+          "file": "t00044843.webp",
+          "mid": "t00044843.mid.webp",
+          "thumb": "t00044843.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00052843",
+          "t": 52.843,
+          "file": "t00052843.webp",
+          "mid": "t00052843.mid.webp",
+          "thumb": "t00052843.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
