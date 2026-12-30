@@ -3761,6 +3761,136 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "the-game-awards",
+      "title": "The Game Awards",
+      "credit": "Panoply, for The Game Awards",
+      "year": "2019",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://panoply.co.uk/cases/the-game-awards",
+        "platform": "other"
+      },
+      "duration": 41,
+      "width": 1920,
+      "height": 1080,
+      "cover": "t00029260",
+      "frames": [
+        {
+          "id": "t00004010",
+          "t": 4.01,
+          "file": "t00004010.webp",
+          "mid": "t00004010.mid.webp",
+          "thumb": "t00004010.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00014260",
+          "t": 14.26,
+          "file": "t00014260.webp",
+          "mid": "t00014260.mid.webp",
+          "thumb": "t00014260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00016510",
+          "t": 16.51,
+          "file": "t00016510.webp",
+          "mid": "t00016510.mid.webp",
+          "thumb": "t00016510.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00019010",
+          "t": 19.01,
+          "file": "t00019010.webp",
+          "mid": "t00019010.mid.webp",
+          "thumb": "t00019010.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00019760",
+          "t": 19.76,
+          "file": "t00019760.webp",
+          "mid": "t00019760.mid.webp",
+          "thumb": "t00019760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00024010",
+          "t": 24.01,
+          "file": "t00024010.webp",
+          "mid": "t00024010.mid.webp",
+          "thumb": "t00024010.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00026510",
+          "t": 26.51,
+          "file": "t00026510.webp",
+          "mid": "t00026510.mid.webp",
+          "thumb": "t00026510.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00029260",
+          "t": 29.26,
+          "file": "t00029260.webp",
+          "mid": "t00029260.mid.webp",
+          "thumb": "t00029260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00032177",
+          "t": 32.177,
+          "file": "t00032177.webp",
+          "mid": "t00032177.mid.webp",
+          "thumb": "t00032177.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00032760",
+          "t": 32.76,
+          "file": "t00032760.webp",
+          "mid": "t00032760.mid.webp",
+          "thumb": "t00032760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00038677",
+          "t": 38.677,
+          "file": "t00038677.webp",
+          "mid": "t00038677.mid.webp",
+          "thumb": "t00038677.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
