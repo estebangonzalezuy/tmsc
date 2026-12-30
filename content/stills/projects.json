@@ -4441,6 +4441,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "captain-america-the-winter-soldier",
+      "title": "Captain America: The Winter Soldier",
+      "credit": "Sarofsky, for Marvel Studios",
+      "year": "2014",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://www.sarofsky.com/work/captain-america-the-winter-soldier",
+        "platform": "other"
+      },
+      "duration": 118.2,
+      "width": 1920,
+      "height": 804,
+      "cover": "t00050177",
+      "frames": [
+        {
+          "id": "t00013260",
+          "t": 13.26,
+          "file": "t00013260.webp",
+          "mid": "t00013260.mid.webp",
+          "thumb": "t00013260.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00014677",
+          "t": 14.677,
+          "file": "t00014677.webp",
+          "mid": "t00014677.mid.webp",
+          "thumb": "t00014677.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00026593",
+          "t": 26.593,
+          "file": "t00026593.webp",
+          "mid": "t00026593.mid.webp",
+          "thumb": "t00026593.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00050177",
+          "t": 50.177,
+          "file": "t00050177.webp",
+          "mid": "t00050177.mid.webp",
+          "thumb": "t00050177.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00062260",
+          "t": 62.26,
+          "file": "t00062260.webp",
+          "mid": "t00062260.mid.webp",
+          "thumb": "t00062260.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00067260",
+          "t": 67.26,
+          "file": "t00067260.webp",
+          "mid": "t00067260.mid.webp",
+          "thumb": "t00067260.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00072593",
+          "t": 72.593,
+          "file": "t00072593.webp",
+          "mid": "t00072593.mid.webp",
+          "thumb": "t00072593.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00074593",
+          "t": 74.593,
+          "file": "t00074593.webp",
+          "mid": "t00074593.mid.webp",
+          "thumb": "t00074593.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00079093",
+          "t": 79.093,
+          "file": "t00079093.webp",
+          "mid": "t00079093.mid.webp",
+          "thumb": "t00079093.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00097093",
+          "t": 97.093,
+          "file": "t00097093.webp",
+          "mid": "t00097093.mid.webp",
+          "thumb": "t00097093.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00109760",
+          "t": 109.76,
+          "file": "t00109760.webp",
+          "mid": "t00109760.mid.webp",
+          "thumb": "t00109760.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        },
+        {
+          "id": "t00118093",
+          "t": 118.093,
+          "file": "t00118093.webp",
+          "mid": "t00118093.mid.webp",
+          "thumb": "t00118093.thumb.webp",
+          "w": 1600,
+          "h": 670,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
