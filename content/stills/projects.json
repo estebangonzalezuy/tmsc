@@ -2451,6 +2451,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "monument-valley-3-the-lighthouse",
+      "title": "Monument Valley 3: The Lighthouse",
+      "credit": "Moth, for ustwo games and Netflix Games",
+      "year": "",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://moth.studio/projects/mv3",
+        "platform": "other"
+      },
+      "duration": 332,
+      "width": 1280,
+      "height": 720,
+      "cover": "t00142760",
+      "frames": [
+        {
+          "id": "t00021510",
+          "t": 21.51,
+          "file": "t00021510.webp",
+          "mid": "t00021510.mid.webp",
+          "thumb": "t00021510.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00075177",
+          "t": 75.177,
+          "file": "t00075177.webp",
+          "mid": "t00075177.mid.webp",
+          "thumb": "t00075177.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00093593",
+          "t": 93.593,
+          "file": "t00093593.webp",
+          "mid": "t00093593.mid.webp",
+          "thumb": "t00093593.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00130427",
+          "t": 130.427,
+          "file": "t00130427.webp",
+          "mid": "t00130427.mid.webp",
+          "thumb": "t00130427.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00142760",
+          "t": 142.76,
+          "file": "t00142760.webp",
+          "mid": "t00142760.mid.webp",
+          "thumb": "t00142760.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00158593",
+          "t": 158.593,
+          "file": "t00158593.webp",
+          "mid": "t00158593.mid.webp",
+          "thumb": "t00158593.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00165093",
+          "t": 165.093,
+          "file": "t00165093.webp",
+          "mid": "t00165093.mid.webp",
+          "thumb": "t00165093.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00179343",
+          "t": 179.343,
+          "file": "t00179343.webp",
+          "mid": "t00179343.mid.webp",
+          "thumb": "t00179343.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00187093",
+          "t": 187.093,
+          "file": "t00187093.webp",
+          "mid": "t00187093.mid.webp",
+          "thumb": "t00187093.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00212593",
+          "t": 212.593,
+          "file": "t00212593.webp",
+          "mid": "t00212593.mid.webp",
+          "thumb": "t00212593.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00245343",
+          "t": 245.343,
+          "file": "t00245343.webp",
+          "mid": "t00245343.mid.webp",
+          "thumb": "t00245343.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00290677",
+          "t": 290.677,
+          "file": "t00290677.webp",
+          "mid": "t00290677.mid.webp",
+          "thumb": "t00290677.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
