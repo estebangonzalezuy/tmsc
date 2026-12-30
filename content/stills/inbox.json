@@ -28,6 +28,13 @@
       "id": "google-world-cup-doodles",
       "date": "2026-12-30",
       "message": 133
+    },
+    {
+      "source": "https://www.ordinaryfolk.co/project/distance",
+      "result": "added",
+      "id": "distance",
+      "date": "2026-12-30",
+      "message": 134
     }
   ]
 }
