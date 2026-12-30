@@ -108,6 +108,12 @@
       "result": "added",
       "id": "the-game-awards",
       "date": "2026-12-30"
+    },
+    {
+      "source": "https://panoply.co.uk/cases/derealisation",
+      "result": "added",
+      "id": "derealisation",
+      "date": "2026-12-30"
     }
   ]
 }

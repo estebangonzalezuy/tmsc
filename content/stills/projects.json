@@ -3891,6 +3891,136 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "derealisation",
+      "title": "Derealisation",
+      "credit": "Panoply",
+      "year": "2022",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://panoply.co.uk/cases/derealisation",
+        "platform": "other"
+      },
+      "duration": 141.21,
+      "width": 1920,
+      "height": 1080,
+      "cover": "t00016510",
+      "frames": [
+        {
+          "id": "t00009760",
+          "t": 9.76,
+          "file": "t00009760.webp",
+          "mid": "t00009760.mid.webp",
+          "thumb": "t00009760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00016510",
+          "t": 16.51,
+          "file": "t00016510.webp",
+          "mid": "t00016510.mid.webp",
+          "thumb": "t00016510.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00025260",
+          "t": 25.26,
+          "file": "t00025260.webp",
+          "mid": "t00025260.mid.webp",
+          "thumb": "t00025260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00030260",
+          "t": 30.26,
+          "file": "t00030260.webp",
+          "mid": "t00030260.mid.webp",
+          "thumb": "t00030260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00038510",
+          "t": 38.51,
+          "file": "t00038510.webp",
+          "mid": "t00038510.mid.webp",
+          "thumb": "t00038510.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00047010",
+          "t": 47.01,
+          "file": "t00047010.webp",
+          "mid": "t00047010.mid.webp",
+          "thumb": "t00047010.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00056260",
+          "t": 56.26,
+          "file": "t00056260.webp",
+          "mid": "t00056260.mid.webp",
+          "thumb": "t00056260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00069260",
+          "t": 69.26,
+          "file": "t00069260.webp",
+          "mid": "t00069260.mid.webp",
+          "thumb": "t00069260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00081010",
+          "t": 81.01,
+          "file": "t00081010.webp",
+          "mid": "t00081010.mid.webp",
+          "thumb": "t00081010.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00088760",
+          "t": 88.76,
+          "file": "t00088760.webp",
+          "mid": "t00088760.mid.webp",
+          "thumb": "t00088760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00109260",
+          "t": 109.26,
+          "file": "t00109260.webp",
+          "mid": "t00109260.mid.webp",
+          "thumb": "t00109260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
