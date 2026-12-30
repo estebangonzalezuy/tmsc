@@ -4831,6 +4831,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "oktane-2026-keynote-opening-film",
+      "title": "Oktane 2026 Keynote Opening Film",
+      "credit": "Scholar, for Okta",
+      "year": "2026",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://helloscholar.com/project/oktane-2026--keynote-opening-film",
+        "platform": "other"
+      },
+      "duration": 39,
+      "width": 1920,
+      "height": 1080,
+      "cover": "t00005343",
+      "frames": [
+        {
+          "id": "t00002093",
+          "t": 2.093,
+          "file": "t00002093.webp",
+          "mid": "t00002093.mid.webp",
+          "thumb": "t00002093.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00005343",
+          "t": 5.343,
+          "file": "t00005343.webp",
+          "mid": "t00005343.mid.webp",
+          "thumb": "t00005343.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00008427",
+          "t": 8.427,
+          "file": "t00008427.webp",
+          "mid": "t00008427.mid.webp",
+          "thumb": "t00008427.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00008760",
+          "t": 8.76,
+          "file": "t00008760.webp",
+          "mid": "t00008760.mid.webp",
+          "thumb": "t00008760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00011927",
+          "t": 11.927,
+          "file": "t00011927.webp",
+          "mid": "t00011927.mid.webp",
+          "thumb": "t00011927.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00013760",
+          "t": 13.76,
+          "file": "t00013760.webp",
+          "mid": "t00013760.mid.webp",
+          "thumb": "t00013760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00017427",
+          "t": 17.427,
+          "file": "t00017427.webp",
+          "mid": "t00017427.mid.webp",
+          "thumb": "t00017427.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00021760",
+          "t": 21.76,
+          "file": "t00021760.webp",
+          "mid": "t00021760.mid.webp",
+          "thumb": "t00021760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00023927",
+          "t": 23.927,
+          "file": "t00023927.webp",
+          "mid": "t00023927.mid.webp",
+          "thumb": "t00023927.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00024927",
+          "t": 24.927,
+          "file": "t00024927.webp",
+          "mid": "t00024927.mid.webp",
+          "thumb": "t00024927.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00025927",
+          "t": 25.927,
+          "file": "t00025927.webp",
+          "mid": "t00025927.mid.webp",
+          "thumb": "t00025927.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00033093",
+          "t": 33.093,
+          "file": "t00033093.webp",
+          "mid": "t00033093.mid.webp",
+          "thumb": "t00033093.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
