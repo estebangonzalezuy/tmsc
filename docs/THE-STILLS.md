@@ -293,9 +293,13 @@ wall and `/curate` is for fixing it afterwards.
    there before showing the film. framerate.tv disallows ClaudeBot. For a
    project approved from any of the three, look for the same film on the
    studio's own site, and ask Grok for a file if it isn't there.
-3. **Look, then choose.** `look` writes contact sheets; keep 12 to 20 frames
-   that are compositions, not transitions, blurs or near-duplicates. Fewer is
-   fine for a short film.
+3. **Look, then choose.** `look` finds where the animation holds: the stillest
+   moments, minus any that look alike. Keep only what would pass as a
+   styleframe: one frame per scene, two only when the composition changes
+   completely, nothing mid-move or half faded. Most films give 5 to 12. Never
+   fill up to a number. If a scene never stops, take its clearest pose.
+   `recut` replaces the frames of a project already filed, and refuses one
+   with frames the owner picked by hand.
 4. **`add` it**, or `skip` it with the reason. Never guess a credit or a year:
    check the page, and leave the year empty if it isn't there.
 5. **Move the marker** with `seen`, build, commit, push to `main`, check the

@@ -4,12 +4,16 @@
 // docs/THE-STILLS.md. Needs ffmpeg and ffprobe; no npm dependencies.
 //
 //   node scripts/stills/extract.mjs look --video <file> --out <dir>
-//     Writes numbered contact sheets and times.json, to choose frames from.
+//     Finds where the animation holds and writes contact sheets of those
+//     moments, and times.json, to choose frames from.
 //
 //   node scripts/stills/extract.mjs add --video <file> --times 1.2,3.4
 //     --title "…" --credit "…" --source <url> [--link <url>] [--year 2026]
 //     [--tags a,b] [--cover 3.4] [--status published|draft] [--message 130]
 //     Writes the images and the project, and notes it in inbox.json.
+//
+//   node scripts/stills/extract.mjs recut --id <project> --video <file> --times …
+//     Replaces the frames of a project this script cut.
 //
 //   node scripts/stills/extract.mjs skip --source <url> --why "…" [--message 130]
 //     Notes a project that could not be cut, so it isn't tried every day.
@@ -19,7 +23,7 @@
 
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,13 +44,12 @@ const SIZES = [
 ];
 const COLS = 5;
 const PER_SHEET = 20;
-const MAX_CANDIDATES = 60;
 
 const { values: opt, positionals } = parseArgs({
   allowPositionals: true,
   options: Object.fromEntries(
     ["video", "out", "times", "title", "credit", "source", "link", "year", "tags",
-      "cover", "status", "message", "why"].map((k) => [k, { type: "string" }]),
+      "cover", "status", "message", "why", "id"].map((k) => [k, { type: "string" }]),
   ),
 });
 
@@ -90,30 +93,62 @@ async function probe(video) {
 const scaled = (width, matrix) =>
   `scale=w='min(${width},iw)':h=-2:flags=lanczos:in_color_matrix=${matrix},format=bgra`;
 
-/** The middle of every shot, topped up with an even spread for long shots. */
+const FPS = 12;
+const SIDE = 32;
+const MAX_CANDIDATES = 40;
+
+/** Where the animation holds: the stillest instant around each pause, minus
+ *  the ones that look like one already taken. A style frame is a composition
+ *  that has settled, so frames mid-move are never offered. */
 async function candidates(video, duration) {
-  const { stderr } = await run("ffmpeg", ["-hide_banner", "-i", video, "-an", "-vf",
-    "scale=320:-2,select='gt(scene,0.25)',showinfo", "-f", "null", "-"], big);
-  const cuts = [...stderr.matchAll(/pts_time:([\d.]+)/g)].map((m) => Number(m[1]));
-  const edges = [0, ...cuts, duration];
-  const times = [];
-  for (let i = 1; i < edges.length; i++) {
-    const length = edges[i] - edges[i - 1];
-    if (length >= 0.25) times.push(edges[i - 1] + length / 2);
+  const { stdout } = await run("ffmpeg", ["-v", "error", "-i", video, "-an", "-vf",
+    `fps=${FPS},scale=${SIDE}:${SIDE}:flags=area,format=rgb24`, "-f", "rawvideo", "-"],
+  { ...big, encoding: "buffer" });
+  const size = SIDE * SIDE * 3;
+  const count = Math.floor(stdout.length / size);
+  const at = (i) => stdout.subarray(i * size, (i + 1) * size);
+  const distance = (a, b) => {
+    let sum = 0;
+    for (let i = 0; i < size; i++) sum += Math.abs(a[i] - b[i]);
+    return sum / size;
+  };
+  // Movement around a frame: the change arriving at it and the one leaving it.
+  const step = Array.from({ length: count + 1 }, (_, i) =>
+    i === 0 || i === count ? Infinity : distance(at(i - 1), at(i)));
+  const moving = Array.from({ length: count }, (_, i) =>
+    Math.max(Number.isFinite(step[i]) ? step[i] : 0, Number.isFinite(step[i + 1]) ? step[i + 1] : 0));
+  const reach = Math.round(FPS / 4);
+  const holds = [];
+  for (let i = 0; i < count; i++) {
+    const around = moving.slice(Math.max(0, i - reach), i + reach + 1);
+    if (moving[i] === Math.min(...around)) holds.push(i);
   }
-  for (let i = 0; i < 40; i++) times.push(((i + 0.5) / 40) * duration);
-  const gap = Math.max(0.3, duration / 150);
-  const kept = times.sort((a, b) => a - b)
-    .filter(((last) => (t) => t - last >= gap && ((last = t), true))(-Infinity));
-  if (kept.length <= MAX_CANDIDATES) return kept;
-  return Array.from({ length: MAX_CANDIDATES },
-    (_, i) => kept[Math.floor((i * kept.length) / MAX_CANDIDATES)]);
+  // How far apart two moments of this film usually are, so a pale or quiet one
+  // isn't judged by the contrast of a loud one.
+  const apart = [];
+  for (let i = 0; i < count; i += 5) apart.push(distance(at(i), at((i + (count >> 1)) % count)));
+  apart.sort((a, b) => a - b);
+  const usual = apart[apart.length >> 1] ?? 0;
+  // Stillest first, so of two alike the more settled one stays. The bar rises
+  // until what is left fits on two sheets.
+  holds.sort((a, b) => moving[a] - moving[b]);
+  for (let bar = Math.min(14, Math.max(4, usual / 3)); ; bar += 3) {
+    const kept = [];
+    for (const i of holds) {
+      if (kept.every((k) => distance(at(i), at(k)) >= bar)) kept.push(i);
+    }
+    if (kept.length <= MAX_CANDIDATES) {
+      return kept.sort((a, b) => a - b)
+        .map((i) => ({ t: Math.min(i / FPS + 0.01, duration - 0.05), moving: moving[i] }));
+    }
+  }
 }
 
 async function look() {
   need("video", "out");
   const info = await probe(opt.video);
-  const times = (await candidates(opt.video, info.duration)).map((t) => Number(t.toFixed(3)));
+  const picks = await candidates(opt.video, info.duration);
+  const times = picks.map(({ t }) => Number(t.toFixed(3)));
   await mkdir(opt.out, { recursive: true });
   const tmp = await mkdtemp(path.join(tmpdir(), "stills-"));
   try {
@@ -133,9 +168,9 @@ async function look() {
     await rm(tmp, { recursive: true, force: true });
   }
   await writeJson(path.join(opt.out, "times.json"), { ...info, times });
-  console.log(`${info.width}x${info.height}, ${info.duration.toFixed(1)}s. Rows read left to right:`);
+  console.log(`${info.width}x${info.height}, ${info.duration.toFixed(1)}s. Rows read left to right, time and movement (0 is still):`);
   for (let i = 0; i < times.length; i += COLS) {
-    console.log(`sheet ${Math.floor(i / PER_SHEET) + 1} row ${((i / COLS) % (PER_SHEET / COLS)) + 1}: ${times.slice(i, i + COLS).join("  ")}`);
+    console.log(`sheet ${Math.floor(i / PER_SHEET) + 1} row ${((i / COLS) % (PER_SHEET / COLS)) + 1}: ${picks.slice(i, i + COLS).map((c, j) => `${times[i + j]} (${c.moving.toFixed(1)})`).join("  ")}`);
   }
 }
 
@@ -149,6 +184,43 @@ async function note(entry) {
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
+
+/** Cuts --times into a directory and returns what the record needs. */
+async function cut(dir) {
+  const info = await probe(opt.video);
+  const times = [...new Set(opt.times.split(",").map(Number))].sort((a, b) => a - b);
+  if (times.some((t) => !(t >= 0 && t < info.duration))) throw new Error("A time is outside the film.");
+  const cover = frameId(opt.cover ? Number(opt.cover) : times[0]);
+  if (!times.some((t) => frameId(t) === cover)) throw new Error("--cover must be one of --times");
+
+  // Cut beside the real directory, so a failure leaves what was there alone.
+  const tmp = `${dir}.new`;
+  await rm(tmp, { recursive: true, force: true });
+  await mkdir(tmp, { recursive: true });
+  const frames = [];
+  try {
+    for (const t of times) {
+      const name = frameId(t);
+      for (const { suffix, width, quality } of SIZES) {
+        const file = path.join(tmp, `${name}${suffix}.webp`);
+        await run("ffmpeg", ["-v", "error", "-y", "-ss", String(t), "-i", opt.video, "-frames:v", "1",
+          "-vf", scaled(width, info.matrix), "-c:v", "libwebp", "-quality", String(quality), file]);
+        if (!existsSync(file)) throw new Error(`No frame at ${t}s`);
+      }
+      const { stdout } = await run("ffprobe", ["-v", "error", "-show_entries", "stream=width,height",
+        "-of", "csv=p=0", path.join(tmp, `${name}.webp`)]);
+      const [w, h] = stdout.trim().split(",").map(Number);
+      frames.push({ id: name, t, file: `${name}.webp`, mid: `${name}.mid.webp`,
+        thumb: `${name}.thumb.webp`, w, h, origin: "auto" });
+    }
+    await rm(dir, { recursive: true, force: true });
+    await rename(tmp, dir);
+  } catch (err) {
+    await rm(tmp, { recursive: true, force: true });
+    throw err;
+  }
+  return { info, cover, frames };
+}
 
 async function add() {
   need("video", "times", "title", "credit", "source");
@@ -168,35 +240,9 @@ async function add() {
     throw new Error("Already added once and removed since.");
   }
 
-  const info = await probe(opt.video);
-  const times = [...new Set(opt.times.split(",").map(Number))].sort((a, b) => a - b);
-  if (times.some((t) => !(t >= 0 && t < info.duration))) throw new Error("A time is outside the film.");
-  const cover = frameId(opt.cover ? Number(opt.cover) : times[0]);
-  if (!times.some((t) => frameId(t) === cover)) throw new Error("--cover must be one of --times");
-
   const dir = path.join(ASSETS, id);
   if (existsSync(dir)) throw new Error(`${dir} already exists`);
-  await mkdir(dir, { recursive: true });
-  const frames = [];
-  try {
-    for (const t of times) {
-      const name = frameId(t);
-      for (const { suffix, width, quality } of SIZES) {
-        const file = path.join(dir, `${name}${suffix}.webp`);
-        await run("ffmpeg", ["-v", "error", "-y", "-ss", String(t), "-i", opt.video, "-frames:v", "1",
-          "-vf", scaled(width, info.matrix), "-c:v", "libwebp", "-quality", String(quality), file]);
-        if (!existsSync(file)) throw new Error(`No frame at ${t}s`);
-      }
-      const { stdout } = await run("ffprobe", ["-v", "error", "-show_entries", "stream=width,height",
-        "-of", "csv=p=0", path.join(dir, `${name}.webp`)]);
-      const [w, h] = stdout.trim().split(",").map(Number);
-      frames.push({ id: name, t, file: `${name}.webp`, mid: `${name}.mid.webp`,
-        thumb: `${name}.thumb.webp`, w, h, origin: "auto" });
-    }
-  } catch (err) {
-    await rm(dir, { recursive: true, force: true });
-    throw err;
-  }
+  const { info, cover, frames } = await cut(dir);
 
   const youtube = opt.source.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
   const platform = youtube ? "youtube" : /(^|\/\/|\.)vimeo\.com\//.test(opt.source) ? "vimeo" : "other";
@@ -214,6 +260,21 @@ async function add() {
   console.log(`${id}: ${frames.length} stills, ${status}`);
 }
 
+/** Replaces a project's frames and leaves its title, credit and tags alone. */
+async function recut() {
+  need("video", "times", "id");
+  const data = await readJson(PROJECTS);
+  const project = data.projects.find((p) => p.id === opt.id);
+  if (!project) throw new Error(`No project named ${opt.id}`);
+  if (project.frames.some((f) => f.origin === "hand")) {
+    throw new Error("It has frames the owner picked by hand. Leave it to the Curator.");
+  }
+  const { cover, frames } = await cut(path.join(ASSETS, project.id));
+  Object.assign(project, { cover, frames });
+  await writeJson(PROJECTS, data);
+  console.log(`${project.id}: ${frames.length} stills`);
+}
+
 async function skip() {
   need("source", "why");
   await note({ source: opt.source, result: "skipped", why: opt.why, date: today() });
@@ -224,9 +285,9 @@ async function seen() {
   await note();
 }
 
-const command = { look, add, skip, seen }[positionals[0]];
+const command = { look, add, recut, skip, seen }[positionals[0]];
 if (!command) {
-  console.error("Use look, add, skip or seen. See the top of this file.");
+  console.error("Use look, add, recut, skip or seen. See the top of this file.");
   process.exit(1);
 }
 command().catch((err) => {
