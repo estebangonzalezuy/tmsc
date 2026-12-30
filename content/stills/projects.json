@@ -1831,6 +1831,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "rio-40",
+      "title": "Rio 40°",
+      "credit": "Ordinary Folk, with Paykhan (Guillaume Roux)",
+      "year": "2026",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://www.ordinaryfolk.co/project/rio-40",
+        "platform": "other"
+      },
+      "duration": 12,
+      "width": 1080,
+      "height": 1080,
+      "cover": "t00006450",
+      "frames": [
+        {
+          "id": "t00000708",
+          "t": 0.708,
+          "file": "t00000708.webp",
+          "mid": "t00000708.mid.webp",
+          "thumb": "t00000708.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00001950",
+          "t": 1.95,
+          "file": "t00001950.webp",
+          "mid": "t00001950.mid.webp",
+          "thumb": "t00001950.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00002550",
+          "t": 2.55,
+          "file": "t00002550.webp",
+          "mid": "t00002550.mid.webp",
+          "thumb": "t00002550.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00004050",
+          "t": 4.05,
+          "file": "t00004050.webp",
+          "mid": "t00004050.mid.webp",
+          "thumb": "t00004050.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00004650",
+          "t": 4.65,
+          "file": "t00004650.webp",
+          "mid": "t00004650.mid.webp",
+          "thumb": "t00004650.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00005063",
+          "t": 5.063,
+          "file": "t00005063.webp",
+          "mid": "t00005063.mid.webp",
+          "thumb": "t00005063.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00005521",
+          "t": 5.521,
+          "file": "t00005521.webp",
+          "mid": "t00005521.mid.webp",
+          "thumb": "t00005521.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00006450",
+          "t": 6.45,
+          "file": "t00006450.webp",
+          "mid": "t00006450.mid.webp",
+          "thumb": "t00006450.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00008550",
+          "t": 8.55,
+          "file": "t00008550.webp",
+          "mid": "t00008550.mid.webp",
+          "thumb": "t00008550.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00009750",
+          "t": 9.75,
+          "file": "t00009750.webp",
+          "mid": "t00009750.mid.webp",
+          "thumb": "t00009750.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00011550",
+          "t": 11.55,
+          "file": "t00011550.webp",
+          "mid": "t00011550.mid.webp",
+          "thumb": "t00011550.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        },
+        {
+          "id": "t00011850",
+          "t": 11.85,
+          "file": "t00011850.webp",
+          "mid": "t00011850.mid.webp",
+          "thumb": "t00011850.thumb.webp",
+          "w": 1080,
+          "h": 1080,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }

@@ -1,4 +1,12 @@
 {
   "lastMessage": 125,
-  "handled": []
+  "handled": [
+    {
+      "source": "https://www.ordinaryfolk.co/project/rio-40",
+      "result": "added",
+      "id": "rio-40",
+      "date": "2026-12-30",
+      "message": 130
+    }
+  ]
 }
