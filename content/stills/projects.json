@@ -4971,6 +4971,106 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "let-s-be-clear",
+      "title": "Let's Be Clear",
+      "credit": "Scholar, for Ritual",
+      "year": "",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://helloscholar.com/project/ritual-lets-be-clear",
+        "platform": "other"
+      },
+      "duration": 30.03,
+      "width": 1920,
+      "height": 1080,
+      "cover": "t00004510",
+      "frames": [
+        {
+          "id": "t00004510",
+          "t": 4.51,
+          "file": "t00004510.webp",
+          "mid": "t00004510.mid.webp",
+          "thumb": "t00004510.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00007177",
+          "t": 7.177,
+          "file": "t00007177.webp",
+          "mid": "t00007177.mid.webp",
+          "thumb": "t00007177.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00007843",
+          "t": 7.843,
+          "file": "t00007843.webp",
+          "mid": "t00007843.mid.webp",
+          "thumb": "t00007843.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00012593",
+          "t": 12.593,
+          "file": "t00012593.webp",
+          "mid": "t00012593.mid.webp",
+          "thumb": "t00012593.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00016343",
+          "t": 16.343,
+          "file": "t00016343.webp",
+          "mid": "t00016343.mid.webp",
+          "thumb": "t00016343.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00023760",
+          "t": 23.76,
+          "file": "t00023760.webp",
+          "mid": "t00023760.mid.webp",
+          "thumb": "t00023760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00024510",
+          "t": 24.51,
+          "file": "t00024510.webp",
+          "mid": "t00024510.mid.webp",
+          "thumb": "t00024510.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00029760",
+          "t": 29.76,
+          "file": "t00029760.webp",
+          "mid": "t00029760.mid.webp",
+          "thumb": "t00029760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
