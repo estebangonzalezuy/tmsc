@@ -2591,6 +2591,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "the-last-job-on-earth",
+      "title": "The Last Job on Earth",
+      "credit": "Moth, for The Guardian",
+      "year": "2016",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://moth.studio/projects/the-last-job-on-earth",
+        "platform": "other"
+      },
+      "duration": 162.52,
+      "width": 1280,
+      "height": 720,
+      "cover": "t00047427",
+      "frames": [
+        {
+          "id": "t00012177",
+          "t": 12.177,
+          "file": "t00012177.webp",
+          "mid": "t00012177.mid.webp",
+          "thumb": "t00012177.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00015260",
+          "t": 15.26,
+          "file": "t00015260.webp",
+          "mid": "t00015260.mid.webp",
+          "thumb": "t00015260.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00021427",
+          "t": 21.427,
+          "file": "t00021427.webp",
+          "mid": "t00021427.mid.webp",
+          "thumb": "t00021427.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00035760",
+          "t": 35.76,
+          "file": "t00035760.webp",
+          "mid": "t00035760.mid.webp",
+          "thumb": "t00035760.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00041177",
+          "t": 41.177,
+          "file": "t00041177.webp",
+          "mid": "t00041177.mid.webp",
+          "thumb": "t00041177.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00047427",
+          "t": 47.427,
+          "file": "t00047427.webp",
+          "mid": "t00047427.mid.webp",
+          "thumb": "t00047427.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00063760",
+          "t": 63.76,
+          "file": "t00063760.webp",
+          "mid": "t00063760.mid.webp",
+          "thumb": "t00063760.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00073843",
+          "t": 73.843,
+          "file": "t00073843.webp",
+          "mid": "t00073843.mid.webp",
+          "thumb": "t00073843.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00096177",
+          "t": 96.177,
+          "file": "t00096177.webp",
+          "mid": "t00096177.mid.webp",
+          "thumb": "t00096177.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00109510",
+          "t": 109.51,
+          "file": "t00109510.webp",
+          "mid": "t00109510.mid.webp",
+          "thumb": "t00109510.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00135843",
+          "t": 135.843,
+          "file": "t00135843.webp",
+          "mid": "t00135843.mid.webp",
+          "thumb": "t00135843.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00141343",
+          "t": 141.343,
+          "file": "t00141343.webp",
+          "mid": "t00141343.mid.webp",
+          "thumb": "t00141343.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
