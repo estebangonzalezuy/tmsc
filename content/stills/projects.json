@@ -2871,6 +2871,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "sky-kids-idents",
+      "title": "Sky Kids Idents",
+      "credit": "Moth, for Sky",
+      "year": "2023",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://moth.studio/projects/skykids",
+        "platform": "other"
+      },
+      "duration": 120,
+      "width": 1280,
+      "height": 720,
+      "cover": "t00047010",
+      "frames": [
+        {
+          "id": "t00009593",
+          "t": 9.593,
+          "file": "t00009593.webp",
+          "mid": "t00009593.mid.webp",
+          "thumb": "t00009593.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00019760",
+          "t": 19.76,
+          "file": "t00019760.webp",
+          "mid": "t00019760.mid.webp",
+          "thumb": "t00019760.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00022593",
+          "t": 22.593,
+          "file": "t00022593.webp",
+          "mid": "t00022593.mid.webp",
+          "thumb": "t00022593.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00039760",
+          "t": 39.76,
+          "file": "t00039760.webp",
+          "mid": "t00039760.mid.webp",
+          "thumb": "t00039760.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00047010",
+          "t": 47.01,
+          "file": "t00047010.webp",
+          "mid": "t00047010.mid.webp",
+          "thumb": "t00047010.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00057760",
+          "t": 57.76,
+          "file": "t00057760.webp",
+          "mid": "t00057760.mid.webp",
+          "thumb": "t00057760.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00069843",
+          "t": 69.843,
+          "file": "t00069843.webp",
+          "mid": "t00069843.mid.webp",
+          "thumb": "t00069843.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00077093",
+          "t": 77.093,
+          "file": "t00077093.webp",
+          "mid": "t00077093.mid.webp",
+          "thumb": "t00077093.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00089843",
+          "t": 89.843,
+          "file": "t00089843.webp",
+          "mid": "t00089843.mid.webp",
+          "thumb": "t00089843.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00091593",
+          "t": 91.593,
+          "file": "t00091593.webp",
+          "mid": "t00091593.mid.webp",
+          "thumb": "t00091593.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00104593",
+          "t": 104.593,
+          "file": "t00104593.webp",
+          "mid": "t00104593.mid.webp",
+          "thumb": "t00104593.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00119927",
+          "t": 119.927,
+          "file": "t00119927.webp",
+          "mid": "t00119927.mid.webp",
+          "thumb": "t00119927.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
