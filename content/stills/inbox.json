@@ -66,6 +66,12 @@
       "result": "added",
       "id": "sky-kids-idents",
       "date": "2026-12-30"
+    },
+    {
+      "source": "https://foreignfauna.com/detached/",
+      "result": "added",
+      "id": "detached",
+      "date": "2026-12-30"
     }
   ]
 }

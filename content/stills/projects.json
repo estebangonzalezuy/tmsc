@@ -3011,6 +3011,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "detached",
+      "title": "Detached",
+      "credit": "Foreign Fauna",
+      "year": "2022",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://foreignfauna.com/detached/",
+        "platform": "other"
+      },
+      "duration": 135,
+      "width": 1920,
+      "height": 1080,
+      "cover": "t00068427",
+      "frames": [
+        {
+          "id": "t00001843",
+          "t": 1.843,
+          "file": "t00001843.webp",
+          "mid": "t00001843.mid.webp",
+          "thumb": "t00001843.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00010760",
+          "t": 10.76,
+          "file": "t00010760.webp",
+          "mid": "t00010760.mid.webp",
+          "thumb": "t00010760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00020593",
+          "t": 20.593,
+          "file": "t00020593.webp",
+          "mid": "t00020593.mid.webp",
+          "thumb": "t00020593.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00025343",
+          "t": 25.343,
+          "file": "t00025343.webp",
+          "mid": "t00025343.mid.webp",
+          "thumb": "t00025343.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00031343",
+          "t": 31.343,
+          "file": "t00031343.webp",
+          "mid": "t00031343.mid.webp",
+          "thumb": "t00031343.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00034177",
+          "t": 34.177,
+          "file": "t00034177.webp",
+          "mid": "t00034177.mid.webp",
+          "thumb": "t00034177.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00044593",
+          "t": 44.593,
+          "file": "t00044593.webp",
+          "mid": "t00044593.mid.webp",
+          "thumb": "t00044593.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00067343",
+          "t": 67.343,
+          "file": "t00067343.webp",
+          "mid": "t00067343.mid.webp",
+          "thumb": "t00067343.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00068427",
+          "t": 68.427,
+          "file": "t00068427.webp",
+          "mid": "t00068427.mid.webp",
+          "thumb": "t00068427.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00086510",
+          "t": 86.51,
+          "file": "t00086510.webp",
+          "mid": "t00086510.mid.webp",
+          "thumb": "t00086510.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00092760",
+          "t": 92.76,
+          "file": "t00092760.webp",
+          "mid": "t00092760.mid.webp",
+          "thumb": "t00092760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00120843",
+          "t": 120.843,
+          "file": "t00120843.webp",
+          "mid": "t00120843.mid.webp",
+          "thumb": "t00120843.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
