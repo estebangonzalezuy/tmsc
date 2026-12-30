@@ -2731,6 +2731,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "conception-catie-jen",
+      "title": "Conception: Catie + Jen",
+      "credit": "Moth, for The New York Times",
+      "year": "2018",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://moth.studio/projects/conception",
+        "platform": "other"
+      },
+      "duration": 254.04,
+      "width": 1280,
+      "height": 720,
+      "cover": "t00178843",
+      "frames": [
+        {
+          "id": "t00007343",
+          "t": 7.343,
+          "file": "t00007343.webp",
+          "mid": "t00007343.mid.webp",
+          "thumb": "t00007343.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00014343",
+          "t": 14.343,
+          "file": "t00014343.webp",
+          "mid": "t00014343.mid.webp",
+          "thumb": "t00014343.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00014843",
+          "t": 14.843,
+          "file": "t00014843.webp",
+          "mid": "t00014843.mid.webp",
+          "thumb": "t00014843.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00052677",
+          "t": 52.677,
+          "file": "t00052677.webp",
+          "mid": "t00052677.mid.webp",
+          "thumb": "t00052677.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00059510",
+          "t": 59.51,
+          "file": "t00059510.webp",
+          "mid": "t00059510.mid.webp",
+          "thumb": "t00059510.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00069093",
+          "t": 69.093,
+          "file": "t00069093.webp",
+          "mid": "t00069093.mid.webp",
+          "thumb": "t00069093.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00092093",
+          "t": 92.093,
+          "file": "t00092093.webp",
+          "mid": "t00092093.mid.webp",
+          "thumb": "t00092093.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00117843",
+          "t": 117.843,
+          "file": "t00117843.webp",
+          "mid": "t00117843.mid.webp",
+          "thumb": "t00117843.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00166177",
+          "t": 166.177,
+          "file": "t00166177.webp",
+          "mid": "t00166177.mid.webp",
+          "thumb": "t00166177.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00178843",
+          "t": 178.843,
+          "file": "t00178843.webp",
+          "mid": "t00178843.mid.webp",
+          "thumb": "t00178843.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00201093",
+          "t": 201.093,
+          "file": "t00201093.webp",
+          "mid": "t00201093.mid.webp",
+          "thumb": "t00201093.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00224093",
+          "t": 224.093,
+          "file": "t00224093.webp",
+          "mid": "t00224093.mid.webp",
+          "thumb": "t00224093.thumb.webp",
+          "w": 1280,
+          "h": 720,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
