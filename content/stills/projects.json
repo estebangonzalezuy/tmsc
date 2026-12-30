@@ -2621,6 +2621,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "cryptocubes",
+      "title": "CryptoCubes",
+      "credit": "Ordinary Folk, for Han Saglam",
+      "year": "2023",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://www.ordinaryfolk.co/project/cryptocubes",
+        "platform": "other"
+      },
+      "duration": 9.33,
+      "width": 720,
+      "height": 720,
+      "cover": "t00003850",
+      "frames": [
+        {
+          "id": "t00000117",
+          "t": 0.117,
+          "file": "t00000117.webp",
+          "mid": "t00000117.mid.webp",
+          "thumb": "t00000117.thumb.webp",
+          "w": 720,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00001517",
+          "t": 1.517,
+          "file": "t00001517.webp",
+          "mid": "t00001517.mid.webp",
+          "thumb": "t00001517.thumb.webp",
+          "w": 720,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00001983",
+          "t": 1.983,
+          "file": "t00001983.webp",
+          "mid": "t00001983.mid.webp",
+          "thumb": "t00001983.thumb.webp",
+          "w": 720,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00002917",
+          "t": 2.917,
+          "file": "t00002917.webp",
+          "mid": "t00002917.mid.webp",
+          "thumb": "t00002917.thumb.webp",
+          "w": 720,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00003383",
+          "t": 3.383,
+          "file": "t00003383.webp",
+          "mid": "t00003383.mid.webp",
+          "thumb": "t00003383.thumb.webp",
+          "w": 720,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00003850",
+          "t": 3.85,
+          "file": "t00003850.webp",
+          "mid": "t00003850.mid.webp",
+          "thumb": "t00003850.thumb.webp",
+          "w": 720,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00004317",
+          "t": 4.317,
+          "file": "t00004317.webp",
+          "mid": "t00004317.mid.webp",
+          "thumb": "t00004317.thumb.webp",
+          "w": 720,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00006183",
+          "t": 6.183,
+          "file": "t00006183.webp",
+          "mid": "t00006183.mid.webp",
+          "thumb": "t00006183.thumb.webp",
+          "w": 720,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00006650",
+          "t": 6.65,
+          "file": "t00006650.webp",
+          "mid": "t00006650.mid.webp",
+          "thumb": "t00006650.thumb.webp",
+          "w": 720,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00007117",
+          "t": 7.117,
+          "file": "t00007117.webp",
+          "mid": "t00007117.mid.webp",
+          "thumb": "t00007117.thumb.webp",
+          "w": 720,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00007583",
+          "t": 7.583,
+          "file": "t00007583.webp",
+          "mid": "t00007583.mid.webp",
+          "thumb": "t00007583.thumb.webp",
+          "w": 720,
+          "h": 720,
+          "origin": "auto"
+        },
+        {
+          "id": "t00008983",
+          "t": 8.983,
+          "file": "t00008983.webp",
+          "mid": "t00008983.mid.webp",
+          "thumb": "t00008983.thumb.webp",
+          "w": 720,
+          "h": 720,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
