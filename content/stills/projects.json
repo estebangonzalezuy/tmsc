@@ -3491,6 +3491,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "palm-royale-season-2",
+      "title": "Palm Royale Season 2",
+      "credit": "Imaginary Forces, for Apple TV+",
+      "year": "",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://imaginaryforces.com/project/palm-royale-season-2",
+        "platform": "other"
+      },
+      "duration": 75,
+      "width": 1920,
+      "height": 818,
+      "cover": "t00046593",
+      "frames": [
+        {
+          "id": "t00006177",
+          "t": 6.177,
+          "file": "t00006177.webp",
+          "mid": "t00006177.mid.webp",
+          "thumb": "t00006177.thumb.webp",
+          "w": 1600,
+          "h": 682,
+          "origin": "auto"
+        },
+        {
+          "id": "t00009343",
+          "t": 9.343,
+          "file": "t00009343.webp",
+          "mid": "t00009343.mid.webp",
+          "thumb": "t00009343.thumb.webp",
+          "w": 1600,
+          "h": 682,
+          "origin": "auto"
+        },
+        {
+          "id": "t00014010",
+          "t": 14.01,
+          "file": "t00014010.webp",
+          "mid": "t00014010.mid.webp",
+          "thumb": "t00014010.thumb.webp",
+          "w": 1600,
+          "h": 682,
+          "origin": "auto"
+        },
+        {
+          "id": "t00015927",
+          "t": 15.927,
+          "file": "t00015927.webp",
+          "mid": "t00015927.mid.webp",
+          "thumb": "t00015927.thumb.webp",
+          "w": 1600,
+          "h": 682,
+          "origin": "auto"
+        },
+        {
+          "id": "t00019343",
+          "t": 19.343,
+          "file": "t00019343.webp",
+          "mid": "t00019343.mid.webp",
+          "thumb": "t00019343.thumb.webp",
+          "w": 1600,
+          "h": 682,
+          "origin": "auto"
+        },
+        {
+          "id": "t00020677",
+          "t": 20.677,
+          "file": "t00020677.webp",
+          "mid": "t00020677.mid.webp",
+          "thumb": "t00020677.thumb.webp",
+          "w": 1600,
+          "h": 682,
+          "origin": "auto"
+        },
+        {
+          "id": "t00024427",
+          "t": 24.427,
+          "file": "t00024427.webp",
+          "mid": "t00024427.mid.webp",
+          "thumb": "t00024427.thumb.webp",
+          "w": 1600,
+          "h": 682,
+          "origin": "auto"
+        },
+        {
+          "id": "t00032927",
+          "t": 32.927,
+          "file": "t00032927.webp",
+          "mid": "t00032927.mid.webp",
+          "thumb": "t00032927.thumb.webp",
+          "w": 1600,
+          "h": 682,
+          "origin": "auto"
+        },
+        {
+          "id": "t00040927",
+          "t": 40.927,
+          "file": "t00040927.webp",
+          "mid": "t00040927.mid.webp",
+          "thumb": "t00040927.thumb.webp",
+          "w": 1600,
+          "h": 682,
+          "origin": "auto"
+        },
+        {
+          "id": "t00046593",
+          "t": 46.593,
+          "file": "t00046593.webp",
+          "mid": "t00046593.mid.webp",
+          "thumb": "t00046593.thumb.webp",
+          "w": 1600,
+          "h": 682,
+          "origin": "auto"
+        },
+        {
+          "id": "t00062343",
+          "t": 62.343,
+          "file": "t00062343.webp",
+          "mid": "t00062343.mid.webp",
+          "thumb": "t00062343.thumb.webp",
+          "w": 1600,
+          "h": 682,
+          "origin": "auto"
+        },
+        {
+          "id": "t00068427",
+          "t": 68.427,
+          "file": "t00068427.webp",
+          "mid": "t00068427.mid.webp",
+          "thumb": "t00068427.thumb.webp",
+          "w": 1600,
+          "h": 682,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
