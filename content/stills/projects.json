@@ -4161,6 +4161,146 @@
           "origin": "auto"
         }
       ]
+    },
+    {
+      "id": "nba-finals",
+      "title": "NBA Finals",
+      "credit": "Panoply, for ESPN and the NBA",
+      "year": "2023",
+      "note": "",
+      "tags": [],
+      "status": "published",
+      "addedAt": "2026-12-30",
+      "source": {
+        "url": "https://panoply.co.uk/cases/nba-finals",
+        "platform": "other"
+      },
+      "duration": 63.75,
+      "width": 1920,
+      "height": 1080,
+      "cover": "t00049010",
+      "frames": [
+        {
+          "id": "t00003760",
+          "t": 3.76,
+          "file": "t00003760.webp",
+          "mid": "t00003760.mid.webp",
+          "thumb": "t00003760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00010260",
+          "t": 10.26,
+          "file": "t00010260.webp",
+          "mid": "t00010260.mid.webp",
+          "thumb": "t00010260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00013510",
+          "t": 13.51,
+          "file": "t00013510.webp",
+          "mid": "t00013510.mid.webp",
+          "thumb": "t00013510.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00019760",
+          "t": 19.76,
+          "file": "t00019760.webp",
+          "mid": "t00019760.mid.webp",
+          "thumb": "t00019760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00024010",
+          "t": 24.01,
+          "file": "t00024010.webp",
+          "mid": "t00024010.mid.webp",
+          "thumb": "t00024010.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00038260",
+          "t": 38.26,
+          "file": "t00038260.webp",
+          "mid": "t00038260.mid.webp",
+          "thumb": "t00038260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00042260",
+          "t": 42.26,
+          "file": "t00042260.webp",
+          "mid": "t00042260.mid.webp",
+          "thumb": "t00042260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00044760",
+          "t": 44.76,
+          "file": "t00044760.webp",
+          "mid": "t00044760.mid.webp",
+          "thumb": "t00044760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00049010",
+          "t": 49.01,
+          "file": "t00049010.webp",
+          "mid": "t00049010.mid.webp",
+          "thumb": "t00049010.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00051760",
+          "t": 51.76,
+          "file": "t00051760.webp",
+          "mid": "t00051760.mid.webp",
+          "thumb": "t00051760.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00054260",
+          "t": 54.26,
+          "file": "t00054260.webp",
+          "mid": "t00054260.mid.webp",
+          "thumb": "t00054260.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        },
+        {
+          "id": "t00062010",
+          "t": 62.01,
+          "file": "t00062010.webp",
+          "mid": "t00062010.mid.webp",
+          "thumb": "t00062010.thumb.webp",
+          "w": 1600,
+          "h": 900,
+          "origin": "auto"
+        }
+      ]
     }
   ]
 }
