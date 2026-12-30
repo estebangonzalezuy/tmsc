@@ -132,6 +132,11 @@ and is left alone on purpose.
   Only what the club made or published goes there; the walls are other people's work
   and stay on their pages. A cover's ground is its own corner colour, read by
   the build: the one place a public page shows a hex outside the palette.
+- **The navigation is type** (`SiteHeader`, `.site-nav` in `globals.css`). Wide:
+  one line, the name and the pages at one size, the current page in Lora
+  italic, smaller once you scroll. Phone: the name and a sun *Index* block that
+  grows into a full sheet. The header is always 3.5rem tall; only the bar
+  inside shrinks, so nothing under it jumps.
 - **The one button is sun** (`.btn-primary`: yellow, ink type, ink on
   hover). Indigo is a field colour, not a button.
 - **Motion is stepped.** `--step-150/300/500` are sampled curves, set as the

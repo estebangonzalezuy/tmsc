@@ -139,7 +139,7 @@ export default function PreviewClient({
       {/* The same wrapper app/(site)/layout.tsx puts round the real pages,
           so the preview is set in the site's own system. */}
       <div className="brand flex min-h-full w-full flex-1 flex-col">
-        <SiteHeader />
+        <SiteHeader counts={homeCounts} />
         <main className="flex-1">
           {page === "stills" ? (
             <StillsPage wall={stillsWall} />

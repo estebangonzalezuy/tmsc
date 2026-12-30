@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { CircleLetter } from "@/components/Motifs";
+import { useEffect, useRef, useState } from "react";
+import { Asterisk } from "@/components/Motifs";
 import { hiddenSet, studioSection, useContent } from "@/components/content";
+import type { RoomCounts } from "@/lib/rooms";
 
 // A link disappears when the section powering its page is hidden, or when
 // the link itself is hidden from the Navigation panel in the Studio.
 const allMenuLinks = [
-  { label: "Index", href: "/", section: "", navId: "" },
   { label: "About", href: "/about", section: "", navId: "about" },
   { label: "Newsletter", href: "/newsletter", section: "archive", navId: "newsletter" },
   { label: "the Directory", href: "/directory", section: "directory", navId: "directory" },
@@ -21,116 +21,120 @@ const allMenuLinks = [
   { label: "Offerings", href: "/offerings", section: "offerings", navId: "offerings" },
 ];
 
-export default function SiteHeader() {
+/* The club's lockup, the way the hero sets it: an italic "the", then the rest
+   in poster type. */
+function Lockup({ name }: { name: string }) {
+  const rest = name.replace(/^the\s+/i, "");
+  return (
+    <>
+      {rest !== name && <em>the</em>} {rest}
+    </>
+  );
+}
+
+/* Two navigations, one list of links.
+
+   On a wide screen everything is one line of type: the name and the pages at
+   the same size, the page you're on in Lora italic. It gets smaller once the
+   page moves. The header keeps its height while the bar inside it shrinks,
+   so nothing under it jumps.
+
+   On a phone there are two pieces, the name and a sun block. The block grows
+   into a sheet with every page and how much is in it. */
+export default function SiteHeader({ counts = {} }: { counts?: RoomCounts }) {
   const content = useContent();
   const { site } = content;
   const hidden = hiddenSet(content);
   const menuLinks = allMenuLinks.filter(
-    (l) =>
-      (!l.section || !hidden.has(l.section)) &&
-      (!l.navId || !hidden.has("nav:" + l.navId)),
+    (l) => (!l.section || !hidden.has(l.section)) && !hidden.has("nav:" + l.navId),
   );
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const read = () => setScrolled(window.scrollY > 40);
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    return () => window.removeEventListener("scroll", read);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   const pathname = usePathname() ?? "/";
-  const isOn = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+  const current = (href: string) =>
+    pathname === href || pathname.startsWith(href + "/") ? ("page" as const) : undefined;
 
   return (
-    /* The bar is the page itself: the same ground as the hero, ink type, a
-       hairline under it so it still reads while the page scrolls beneath, and
-       the one button in sun. It sticks — the index is long and the way back
-       has to stay reachable. The page you're on carries a dot. */
-    <header
-      {...studioSection("nav", "Navigation")}
-      className="sticky top-0 z-20 border-b border-line bg-background text-foreground"
-    >
-      {/* Desktop nav */}
-      <nav className="hidden h-14 items-center justify-between gap-6 pl-5 text-[15px] md:flex md:pl-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 font-semibold tracking-[-0.03em]">
-          <CircleLetter size="size-7" className="text-[15px]">M</CircleLetter>
-          <span className="xl:hidden">{site.short}</span>
-          <span className="hidden xl:inline">{site.name}</span>
+    <header {...studioSection("nav", "Navigation")} className="site-nav">
+      <nav aria-label="Main" className="nav-line" data-scrolled={scrolled || undefined}>
+        <Link href="/" className="nav-lockup">
+          <Lockup name={site.name} />
         </Link>
-        <div className="flex items-center gap-5">
-          {menuLinks.slice(1).map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={isOn(l.href) ? "page" : undefined}
-              className="flex items-center gap-1.5 transition-colors duration-300 hover:text-ultra"
-            >
-              {isOn(l.href) && (
-                <span aria-hidden className="circle block size-1.5 bg-current" />
-              )}
-              {l.label}
-            </Link>
+        <ul>
+          {menuLinks.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} aria-current={current(l.href)}>
+                <span>{l.label}</span>
+                <em aria-hidden>{l.label}</em>
+              </Link>
+            </li>
           ))}
-        </div>
-        <a
-          href={site.subscribe}
-          target="_blank"
-          rel="noreferrer"
-          className="flex h-14 shrink-0 items-center bg-sun px-6 font-semibold text-ink transition-colors duration-300 hover:bg-ink hover:text-paper"
-        >
-          Join the club
+        </ul>
+        <a href={site.subscribe} target="_blank" rel="noreferrer" className="nav-join">
+          Join
         </a>
       </nav>
 
-      {/* Mobile nav */}
-      <nav className="flex h-12 items-center justify-between pl-5 text-[15px] md:hidden">
-        <Link
-          href="/"
-          onClick={() => setOpen(false)}
-          className="flex items-center gap-2 font-semibold tracking-[-0.03em]"
-        >
-          <CircleLetter size="size-6" className="text-[13px]">M</CircleLetter>
-          {site.short}
-        </Link>
-        <button
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-          className="h-12 bg-sun px-5 font-semibold text-ink"
-        >
-          Menu
-        </button>
-      </nav>
-
-      {open && (
-        <div className="field-sun blueprint fixed inset-0 z-30 flex flex-col md:hidden">
-          <div className="flex items-center justify-between pl-5 text-[15px]">
-            <span className="font-semibold tracking-[-0.03em]">{site.name}</span>
-            <button
-              onClick={() => setOpen(false)}
-              aria-label="Close menu"
-              className="h-12 bg-ink px-5 font-semibold text-paper"
-            >
-              Close
-            </button>
-          </div>
-          <div className="flex flex-1 flex-col justify-center gap-1.5 px-5">
-            {menuLinks.map((l, i) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="poster flex items-baseline gap-3 text-[clamp(2.6rem,13vw,3.8rem)]"
-              >
-                <span className="label w-6 shrink-0">{String(i + 1).padStart(2, "0")}</span>
-                {l.label}
-              </Link>
+      <nav aria-label="Main" className="nav-phone" data-open={open || undefined}>
+        <div className="nav-phone-bar">
+          <Link href="/" onClick={() => setOpen(false)} className="nav-lockup">
+            <Lockup name={site.name} />
+          </Link>
+          <button
+            ref={button}
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="nav-sheet"
+          >
+            {open ? "Close" : "Index"}
+            <Asterisk className="size-[17px]" />
+          </button>
+        </div>
+        <div id="nav-sheet" className="nav-sheet field-sun blueprint">
+          <ul>
+            {menuLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} aria-current={current(l.href)} onClick={() => setOpen(false)}>
+                  <span className="font-serif">{l.label}</span>
+                  {counts[l.navId] && <small>{counts[l.navId].split(" · ")[0]}</small>}
+                </Link>
+              </li>
             ))}
-          </div>
-          <div className="flex items-center justify-between px-5 py-5 text-[15px]">
-            <span>
-              {site.name} © {new Date().getFullYear()}
-            </span>
-            <a href={site.subscribe} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+          </ul>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href={site.subscribe} target="_blank" rel="noreferrer" className="btn btn-lg btn-on-colour">
               Join the club
+            </a>
+            <a href={site.substack} target="_blank" rel="noreferrer" className="textlink">
+              Substack
+            </a>
+            <a href={site.instagram} target="_blank" rel="noreferrer" className="textlink">
+              Instagram
             </a>
           </div>
         </div>
-      )}
+      </nav>
     </header>
   );
 }
